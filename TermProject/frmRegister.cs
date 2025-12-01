@@ -12,46 +12,93 @@ namespace TermProject
 {
     public partial class frmRegister : Form
     {
+        //private static readonly string ConnString =
+        //   @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=TicketSystem.accdb;"; 
+        public static DatabaseManager dbManager; 
+
         public frmRegister()
         {
             InitializeComponent();
+            dbManager = new DatabaseManager();
         }
 
         private void btnCreateAcct_Click(object sender, EventArgs e)
         {
-            string firstName = txtFirstName.Text;
-            string lastName = txtLastName.Text;
-            string phoneNumber = txtNumber.Text;
-            string address = txtAddress.Text;
+            string fullName = txtFullName.Text;
             string email = txtEmail.Text;
-            string username = txtUsername.Text;
             string password = txtPassword.Text;
             string confirmPassword = txtConfirmPassword.Text;
 
-            if (string.IsNullOrWhiteSpace(firstName) ||
-                string.IsNullOrWhiteSpace(lastName) ||
-                string.IsNullOrWhiteSpace(phoneNumber) ||
-                string.IsNullOrWhiteSpace(address) ||
+            if (string.IsNullOrWhiteSpace(fullName) ||
                 string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(username) ||
                 string.IsNullOrWhiteSpace(password) ||
                 string.IsNullOrWhiteSpace(confirmPassword))
             {
                 MessageBox.Show("Please fill in all fields.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
+           
+            // validation
             if (password != confirmPassword)
             {
                 MessageBox.Show("Passwords do not match.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            if (!IsValidEmail(email))
+            {
+                MessageBox.Show("Invalid email format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+         
+            User newUser = new User
+            {
+                FullName = fullName,
+                Email = email,
+                Password = password
+            };
 
-            // open home page after account creation
+            // calls CreateUser method from DatabaseManager
+            bool isCreated = dbManager.CreateUser(newUser);
 
-            //frmHomePage homeForm = new frmHomePage();
-            //homeForm.Show();
-            //this.Close();
+            if (isCreated)
+            {
+                MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Hide();
+
+                // open home page after account creation
+                frmHomePage homeForm = new frmHomePage();
+                homeForm.Show();
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Username or Email already exists.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // validate email format
+        private bool IsValidEmail(string email)
+        {
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email);
+                return addr.Address == email;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            frmLogin loginForm = new frmLogin();
+            loginForm.Show();
+            this.Close();
+        }
+
+        private void frmRegister_Load(object sender, EventArgs e)
+        {
         }
     }
 }

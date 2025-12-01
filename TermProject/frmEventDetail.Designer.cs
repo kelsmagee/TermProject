@@ -131,7 +131,10 @@ namespace TermProject
             this.Controls.Add(this.dgvReviews);
             this.Name = "frmEventDetail";
             this.Text = "Event Details";
-            this.Load += new System.EventHandler(this.frmEventDetail_Load);
+
+            // had to comment out for form to load in designer - kelsey
+            //this.Load += new System.EventHandler(this.frmEventDetail_Load);
+
             ((System.ComponentModel.ISupportInitialize)(this.dgvReviews)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

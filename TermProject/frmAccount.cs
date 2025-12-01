@@ -46,6 +46,41 @@ namespace TermProject
 
             MessageBox.Show("Account updated successfully.");
         }
+
+
+        // in progress, need review class to finish -- Kelsey
+        private void btnAddReview_Click(object sender, EventArgs e)
+        {
+            //if (dgvHistory.SelectedRows.Count == 0)
+            //{
+            //    MessageBox.Show("Please select a purchase to review.");
+            //    return;
+            //}
+
+            //DataGridViewRow selectedRow = dgvHistory.SelectedRows[0];
+            //int eventId = Convert.ToInt32(selectedRow.Cells["EventId"].Value);
+            //string eventTitle = Convert.ToString(selectedRow.Cells["EventTitle"].Value);
+
+            //frmReview reviewForm = new frmReview(eventId, eventTitle, );
+            //reviewForm.ShowDialog();
+        }   
+        private void btnEditPurchase_Click(object sender, EventArgs e)
+        {
+            if (dgvHistory.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a purchase to edit.");
+                return;
+            }
+
+            DataGridViewRow selectedRow = dgvHistory.SelectedRows[0];
+            int purchaseId = Convert.ToInt32(selectedRow.Cells["PurchaseId"].Value);
+            string eventTitle = Convert.ToString(selectedRow.Cells["EventTitle"].Value);
+
+            frmEdit editForm = new frmEdit();
+            editForm.ShowDialog();
+
+        }
+
     }
 }
 

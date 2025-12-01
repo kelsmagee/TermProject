@@ -42,7 +42,33 @@ namespace TermProject
             }
             return null;
         }
-
+        // create user
+        public bool CreateUser(User newUser)
+        {
+            using (OleDbConnection conn = new OleDbConnection(ConnString))
+            {
+                conn.Open();
+                // Check if email already exists
+                string checkSql = "SELECT COUNT(*) FROM Users WHERE Email = @e";
+                OleDbCommand checkCmd = new OleDbCommand(checkSql, conn);
+                checkCmd.Parameters.AddWithValue("@e", newUser.Email);
+                int count = (int)checkCmd.ExecuteScalar();
+               
+                if (count > 0)
+                {
+                    return false; // Email already registered
+                }
+                // Insert new user
+                string insertSql = "INSERT INTO Users (FullName, Email, Password) " +
+                                   "VALUES (@n, @e, @p)";
+                OleDbCommand insertCmd = new OleDbCommand(insertSql, conn);
+                insertCmd.Parameters.AddWithValue("@n", newUser.FullName);
+                insertCmd.Parameters.AddWithValue("@e", newUser.Email);
+                insertCmd.Parameters.AddWithValue("@p", newUser.Password);
+                insertCmd.ExecuteNonQuery();
+                return true;
+            }
+        }
         // Update user profile
         public static void UpdateUser(User u)
         {

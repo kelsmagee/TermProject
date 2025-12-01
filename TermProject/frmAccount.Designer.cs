@@ -36,6 +36,8 @@ namespace TermProject
             this.btnUpdate = new System.Windows.Forms.Button();
             this.lblHistory = new System.Windows.Forms.Label();
             this.dgvHistory = new System.Windows.Forms.DataGridView();
+            this.btnEditPurchase = new System.Windows.Forms.Button();
+            this.btnAddReview = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvHistory)).BeginInit();
             this.SuspendLayout();
             // 
@@ -117,9 +119,31 @@ namespace TermProject
             this.dgvHistory.Size = new System.Drawing.Size(460, 220);
             this.dgvHistory.TabIndex = 8;
             // 
+            // btnEditPurchase
+            // 
+            this.btnEditPurchase.Location = new System.Drawing.Point(262, 204);
+            this.btnEditPurchase.Name = "btnEditPurchase";
+            this.btnEditPurchase.Size = new System.Drawing.Size(106, 23);
+            this.btnEditPurchase.TabIndex = 9;
+            this.btnEditPurchase.Text = "Edit Purchase";
+            this.btnEditPurchase.UseVisualStyleBackColor = true;
+            this.btnEditPurchase.Click += new System.EventHandler(this.btnEditPurchase_Click);
+            // 
+            // btnAddReview
+            // 
+            this.btnAddReview.Location = new System.Drawing.Point(374, 204);
+            this.btnAddReview.Name = "btnAddReview";
+            this.btnAddReview.Size = new System.Drawing.Size(106, 23);
+            this.btnAddReview.TabIndex = 10;
+            this.btnAddReview.Text = "Write Review";
+            this.btnAddReview.UseVisualStyleBackColor = true;
+            this.btnAddReview.Click += new System.EventHandler(this.btnAddReview_Click);
+            // 
             // frmAccount
             // 
             this.ClientSize = new System.Drawing.Size(520, 480);
+            this.Controls.Add(this.btnAddReview);
+            this.Controls.Add(this.btnEditPurchase);
             this.Controls.Add(this.lblHeader);
             this.Controls.Add(this.lblNameLabel);
             this.Controls.Add(this.lblEmailLabel);
@@ -137,5 +161,8 @@ namespace TermProject
             this.PerformLayout();
 
         }
+
+        private Button btnEditPurchase;
+        private Button btnAddReview;
     }
 }
