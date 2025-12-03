@@ -8,7 +8,7 @@ namespace TermProject
 {
     public class User
     {
-        public int UserId { get; set; }
+        public int UserID { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
         public string Password { get; set; }
@@ -27,7 +27,7 @@ namespace TermProject
         }
         public User(int userId, string name, string email, string password, DateTime createdAt)
         {
-            UserId = userId;
+            UserID = userId;
             Name = name;
             Email = email;
             Password = password;

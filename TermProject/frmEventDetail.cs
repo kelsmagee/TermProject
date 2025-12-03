@@ -15,35 +15,52 @@ namespace TermProject
     {
         private Event currentEvent;
 
-        public frmEventDetail(Event ev)
+        public frmEventDetail(Event selectedEvent)
         {
             InitializeComponent();
-            currentEvent = ev;
-            LoadEvent();
+            currentEvent = selectedEvent;
         }
 
-        private void LoadEvent()
+        private void frmEventDetail_Load(object sender, EventArgs e)
         {
-            lblTitle.Text = currentEvent.Title;
-            lblDate.Text = "Date: " + currentEvent.Date.ToShortDateString();
+            LoadEventInformation();
+        }
+
+        private void LoadEventInformation()
+        {
+            // --- Update labels ---
+            lblArtist.Text = currentEvent.ArtistName;
             lblVenue.Text = "Venue: " + currentEvent.Venue;
-            lblPrice.Text = "Price: $" + currentEvent.Price.ToString("F2");
+            lblDate.Text = "Date: " + currentEvent.EventDate.ToShortDateString();
+            lblPrice.Text = "Price: $" + currentEvent.TicketPrice.ToString("F2");
 
-           // dgvReviews.DataSource = ReviewManager.GetReviews(currentEvent.EventId);
+            // --- Load event image if available ---
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(currentEvent.ImagePath) &&
+                    System.IO.File.Exists(currentEvent.ImagePath))
+                {
+                    picEvent.Image = Image.FromFile(currentEvent.ImagePath);
+                    picEvent.SizeMode = PictureBoxSizeMode.StretchImage;
+                }
+            }
+            catch
+            {
+                // silently ignore missing images
+            }
         }
 
-        private void btnAddToCart_Click(object sender, EventArgs e)
+        private void btnBuyTickets_Click(object sender, EventArgs e)
         {
-            int qty;
+           // frmBuyTicket buy = new frmBuyTicket(currentEvent, currentUser);
+           // buy.ShowDialog();
 
-            if (!int.TryParse(txtQty.Text, out qty) || qty <= 0)
-            {
-                MessageBox.Show("Please enter a valid quantity.");
-                return;
-            }
+        }
 
-           // Cart.AddItem(currentEvent, qty);
-            MessageBox.Show("Tickets added to cart!");
+        private void btnReviews_Click(object sender, EventArgs e)
+        {
+           // frmReview reviewForm = new frmReview(currentEvent.EventID);
+           // reviewForm.ShowDialog();
         }
     }
 }

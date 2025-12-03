@@ -52,13 +52,15 @@ namespace TermProject
          
             User newUser = new User
             {
-                FullName = fullName,
+                Name = fullName,
                 Email = email,
                 Password = password
             };
 
             // calls CreateUser method from DatabaseManager
-            bool isCreated = dbManager.CreateUser(newUser);
+            newUser.CreatedAt = DateTime.Now;
+            bool isCreated = dbManager.InsertUser(newUser);
+
 
             if (isCreated)
             {
@@ -66,9 +68,9 @@ namespace TermProject
                 this.Hide();
 
                 // open home page after account creation
-                frmHomePage homeForm = new frmHomePage();
-                homeForm.Show();
-                this.Close();
+                frmLogin loginForm = new frmLogin();
+                loginForm.Show();
+
             }
             else
             {

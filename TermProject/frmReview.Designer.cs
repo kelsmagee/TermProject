@@ -114,6 +114,7 @@
             this.Controls.Add(this.btnSubmitReview);
             this.Name = "frmReview";
             this.Text = "Review";
+            this.Load += new System.EventHandler(this.frmReview_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

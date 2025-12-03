@@ -13,74 +13,83 @@ namespace TermProject
 {
     public partial class frmAccount : Form
     {
-        public frmAccount()
+        private User currentUser;
+        private List<Ticket> userTickets;
+        private DatabaseManager db = new DatabaseManager();
+
+
+        public frmAccount(User user)
         {
             InitializeComponent();
+            currentUser = user;
         }
 
         private void frmAccount_Load(object sender, EventArgs e)
         {
-            User u = Session.CurrentUser;
+            lblWelcome.Text = $"Welcome, {currentUser.Name}";
+            lblEmail.Text = $"Email: {currentUser.Email}";
+            lblCreated.Text = $"Member Since: {currentUser.CreatedAt.ToShortDateString()}";
 
-            lblName.Text = u.FullName;
-            lblEmail.Text = u.Email;
-
-            dgvHistory.DataSource = DatabaseManager.GetUserPurchases(u.UserId);
+            LoadUserTickets();
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void LoadUserTickets()
         {
-            string newName = txtName.Text.Trim();
+            flowTickets.Controls.Clear();
 
-            if (!ValidationHelper.IsNotEmpty(newName))
+            userTickets = db.GetTicketsByUser(currentUser.UserID);
+
+            foreach (var t in userTickets)
             {
-                MessageBox.Show("Name cannot be empty.");
-                return;
+                Event ev = db.GetEventById(t.EventID);
+
+                Panel panel = new Panel();
+                panel.Width = 620;
+                panel.Height = 120;
+                panel.BorderStyle = BorderStyle.FixedSingle;
+
+                Label lbl = new Label();
+                lbl.Text = $"{ev.ArtistName} @ {ev.Venue}\n" +
+                           $"Date: {ev.EventDate.ToShortDateString()}\n" +
+                           $"Seat: {t.Seat} | Qty: {t.Quantity}\n" +
+                           $"Purchased: {t.PurchaseDate.ToShortDateString()}";
+                lbl.Font = new System.Drawing.Font("Segoe UI", 10F);
+                lbl.Location = new System.Drawing.Point(10, 10);
+                lbl.Size = new System.Drawing.Size(400, 100);
+
+                Button btnEdit = new Button();
+                btnEdit.Text = "Edit";
+                btnEdit.Location = new System.Drawing.Point(450, 15);
+                btnEdit.Width = 120;
+                btnEdit.Click += (s, e) =>
+                {
+                    frmEdit editForm = new frmEdit(t);
+                    editForm.ShowDialog();
+                    LoadUserTickets();
+                };
+
+                Button btnCancel = new Button();
+                btnCancel.Text = "Cancel Ticket";
+                btnCancel.Location = new System.Drawing.Point(450, 55);
+                btnCancel.Width = 120;
+                btnCancel.Click += (s, e) =>
+                {
+                    if (MessageBox.Show("Cancel this ticket?", "Confirm",
+                        MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    {
+                        db.DeleteTicket(t.TicketID);
+                        LoadUserTickets();
+                    }
+                };
+
+                panel.Controls.Add(lbl);
+                panel.Controls.Add(btnEdit);
+                panel.Controls.Add(btnCancel);
+
+                flowTickets.Controls.Add(panel);
             }
-
-            Session.CurrentUser.FullName = newName;
-
-            DatabaseManager.UpdateUser(Session.CurrentUser);
-
-            lblName.Text = newName;
-
-            MessageBox.Show("Account updated successfully.");
         }
-
-
-        // in progress, need review class to finish -- Kelsey
-        private void btnAddReview_Click(object sender, EventArgs e)
-        {
-            //if (dgvHistory.SelectedRows.Count == 0)
-            //{
-            //    MessageBox.Show("Please select a purchase to review.");
-            //    return;
-            //}
-
-            //DataGridViewRow selectedRow = dgvHistory.SelectedRows[0];
-            //int eventId = Convert.ToInt32(selectedRow.Cells["EventId"].Value);
-            //string eventTitle = Convert.ToString(selectedRow.Cells["EventTitle"].Value);
-
-            //frmReview reviewForm = new frmReview(eventId, eventTitle, );
-            //reviewForm.ShowDialog();
-        }   
-        private void btnEditPurchase_Click(object sender, EventArgs e)
-        {
-            if (dgvHistory.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Please select a purchase to edit.");
-                return;
-            }
-
-            DataGridViewRow selectedRow = dgvHistory.SelectedRows[0];
-            int purchaseId = Convert.ToInt32(selectedRow.Cells["PurchaseId"].Value);
-            string eventTitle = Convert.ToString(selectedRow.Cells["EventTitle"].Value);
-
-            frmEdit editForm = new frmEdit();
-            editForm.ShowDialog();
-
-        }
-
     }
 }
+
 

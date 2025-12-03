@@ -13,47 +13,58 @@ namespace TermProject
 {
     public partial class frmLogin : Form
     {
-        private DatabaseManager db;
+        private DatabaseManager db = new DatabaseManager();
 
         public frmLogin()
         {
             InitializeComponent();
-            db = new DatabaseManager();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
+            lblError.Visible = false;
+
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text.Trim();
 
-            if (!ValidationHelper.IsNotEmpty(email) ||
-                !ValidationHelper.IsNotEmpty(password))
+            // Validate input
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Please enter both email and password.");
+                lblError.Text = "Please enter both email and password.";
+                lblError.Visible = true;
                 return;
             }
 
-            User u = db.ValidateUser(email, password);
-            if (u != null)
-            {
-                Session.CurrentUser = u;
+            User user = db.AuthenticateUser(email, password);
 
-                frmMain main = new frmMain(); // Sedley creates this
-                main.Show();
-                this.Hide();
-            }
-            else
+            if (user == null)
             {
-                MessageBox.Show("Invalid login credentials.");
+                lblError.Text = "Invalid email or password.";
+                lblError.Visible = true;
+                return;
             }
+
+            // Success — log in user
+           // frmMain main = new frmMain(user); // Sedley needs to create main form
+            this.Hide();
+           // main.ShowDialog();
+            this.Show();
         }
 
-        private void lblRegister_Click(object sender, EventArgs e)
+        private void btnRegister_Click(object sender, EventArgs e)
         {
-            frmRegister reg = new frmRegister(); // Kelsey's form
-            reg.Show();
+            frmRegister register = new frmRegister();
+            this.Hide();
+            register.ShowDialog();
+            this.Show();
         }
+
+        private void frmLogin_Load(object sender, EventArgs e)
+        {
+
+        }
+
     }
 }
 
-  
+

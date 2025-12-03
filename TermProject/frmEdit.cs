@@ -12,84 +12,70 @@ namespace TermProject
 {
     public partial class frmEdit : Form
     {
-        private int purchaseId;
-        private string eventTitle;
-        private int pricePerTicket;
-        private int originalQuantity;
-        private int originalPrice;
-        public frmEdit(int purchaseId, string eventTitle)
+        private Ticket currentTicket;
+        private DatabaseManager db = new DatabaseManager();
+        private Event evt;
+
+        public frmEdit(Ticket ticket)
         {
             InitializeComponent();
-            //this.purchaseID = purchaseId;
-            this.eventTitle = eventTitle;
+            currentTicket = ticket;
         }
 
-        public frmEdit()
+        private void frmEdit_Load(object sender, EventArgs e)
         {
-            InitializeComponent();
-        }
-        // load purchase details
-        private void LoadPurchaseDetails()
-        {
-            //var purchaseDetails = DatabaseManager.GetPurchaseDetails(purchaseId);
-
-            //// display event details
-            //lblEventArtist.Text = purchaseDetails["ArtistName"].ToString();
-            //lblVenue.Text = purchaseDetails["VenueName"].ToString();
-            //lblDate.Text = Convert.ToDateTime(purchaseDetails["EventDate"]).ToString("MM/dd/yyyy");
-            //lblPrice.Text = $"${purchaseDetails["PricePerTicket"]}";
-
-            //pricePerTicket = Convert.ToDecimal(purchaseDetails["PricePerTicket"]);
-
-            //originalPrice = Convert.ToInt32(purchaseDetails["PricePerTicket"]);
-            //originalQuantity = Convert.ToInt32(purchaseDetails["Quantity"]);
-
-            //txtQuantity.Text = originalQuantity.ToString();
-
-            //UpdateTotalPrice();
-
+            evt = db.GetEventById(currentTicket.EventID);
+            LoadDetails();
         }
 
-        private void UpdateTotalPrice()
+        private void LoadDetails()
         {
-            //if (int.TryParse(txtQuantity.Text, out int updatedQuantity) && updatedQuantity > 0)
-            //{
-            //    decimal totalPrice = originalPrice * quantity;
-            //    lblPrice.Text = $"${totalPrice}";
-            //}
-            //else
-            //{
-            //    lblPrice.Text = "$0";
-            //}
+            lblEventName.Text = evt.ArtistName;
+            lblArtist.Text = evt.ArtistName;
+            lblDate.Text = evt.EventDate.ToShortDateString();
+            lblPrice.Text = "$" + evt.TicketPrice.ToString("F2");
+
+            txtSeat.Text = currentTicket.Seat;
+            numQuantity.Value = currentTicket.Quantity;
         }
-        
 
-        private void btnCancel_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Are you sure you want to cancel this purchase?", "Confirm Cancellation", MessageBoxButtons.YesNo);
+            currentTicket.Seat = txtSeat.Text;
+            currentTicket.Quantity = (int)numQuantity.Value;
 
-            if (result == DialogResult.Yes)
+            bool success = db.UpdateTicket(currentTicket);
+
+            if (success)
             {
-                //bool success = DatabaseManager.CancelPurchase(purchaseId);
-
-                //if (success)
-                //{
-                //    MessageBox.Show("Order cancelled successfully. Your refund will be processed.",
-                //           "Order Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                //    this.DialogResult = DialogResult.OK;
-                //    this.Close();
-                //}
-                //else
-                //{
-                //    MessageBox.Show("Cancellation failed.");
-                //}
+                MessageBox.Show("Ticket updated successfully.");
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to update ticket.");
             }
         }
-        private void btnBack_Click(object sender, EventArgs e)
+
+        private void btnCancelTicket_Click(object sender, EventArgs e)
         {
-            frmAccount accountForm = new frmAccount();
-            accountForm.Show();
-            this.Close();
+            var confirm = MessageBox.Show("Are you sure?", "Cancel Ticket",
+                                          MessageBoxButtons.YesNo);
+
+            if (confirm == DialogResult.Yes)
+            {
+                bool success = db.DeleteTicket(currentTicket.TicketID);
+
+                if (success)
+                {
+                    MessageBox.Show("Ticket cancelled.");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Cancel failed.");
+                }
+            }
         }
     }
 }

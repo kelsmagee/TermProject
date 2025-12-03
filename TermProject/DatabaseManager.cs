@@ -5,130 +5,142 @@ using System.Data.OleDb;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace TermProject
 {
     public class DatabaseManager
     {
-        private const String ConnectionString =
+        private readonly string _connectionString =
             @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=TicketSystem.accdb;";
 
         private OleDbConnection GetConnection()
         {
-            return new OleDbConnection(ConnectionString);
+            return new OleDbConnection(_connectionString);
         }
 
-        private void AddParam(OleDbCommand cmd, string name, object value)
+        private void AddParam(OleDbCommand cmd, string param, object value)
         {
-            cmd.Parameters.AddWithValue(name, value ?? DBNull.Value);
+            cmd.Parameters.AddWithValue(param, value ?? DBNull.Value);
         }
 
-        // user methods
+        public bool CreateUser(User user)
+        {
+            using (OleDbConnection conn = GetConnection())
+            {
+                conn.Open();
+
+                string sql = @"INSERT INTO Users (FullName, Email, Username, Password)
+                               VALUES (@FullName, @Email, @Username, @Password)";
+
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+
+                AddParam(cmd, "@FullName", user.Name);
+                AddParam(cmd, "@Email", user.Email);
+                AddParam(cmd, "@Password", user.Password);
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+        public User GetUser(string username, string password)
+        {
+            using (OleDbConnection conn = GetConnection())
+            {
+                conn.Open();
+
+                string sql = @"SELECT * FROM Users 
+                               WHERE Username = @Username AND Password = @Password";
+
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                AddParam(cmd, "@Username", username);
+                AddParam(cmd, "@Password", password);
+
+                using (OleDbDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new User
+                        {
+                            UserID = Convert.ToInt32(reader["UserID"]),
+                            Name = reader["FullName"].ToString(),
+                            Email = reader["Email"].ToString(),
+                            Password = reader["Password"].ToString()
+                        };
+                    }
+                }
+            }
+
+            return null;
+        }
+        public User AuthenticateUser(string email, string password)
+        {
+            using (var conn = GetConnection())
+            {
+                conn.Open();
+                string sql = "SELECT * FROM Users WHERE Email = ? AND Password = ?";
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+
+                AddParam(cmd, "@Email", email);
+                AddParam(cmd, "@Password", password);
+
+                OleDbDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    return new User
+                    {
+                        UserID = Convert.ToInt32(reader["UserID"]),
+                        Name = reader["Name"].ToString(),
+                        Email = reader["Email"].ToString(),
+                        Password = reader["Password"].ToString(),
+                        CreatedAt = Convert.ToDateTime(reader["CreatedAt"])
+                    };
+                }
+            }
+
+            return null;
+        }
         public bool InsertUser(User user)
         {
-            const string sql =
-                @"INSERT INTO Users (Name, Email, Password, CreatedAt)
-                  VALUES (@Name, @Email, @Password, @CreatedAt)";
-
             using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
             {
+                conn.Open();
+
+                string sql = "INSERT INTO Users (Name, Email, Password, CreatedAt) VALUES (?, ?, ?, ?)";
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+
                 AddParam(cmd, "@Name", user.Name);
                 AddParam(cmd, "@Email", user.Email);
                 AddParam(cmd, "@Password", user.Password);
                 AddParam(cmd, "@CreatedAt", user.CreatedAt);
 
-                conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
-        public User AuthenticateUser(string email, string password)
+
+        public Event GetEventById(int id)
         {
-            const string sql =
-                @"SELECT * FROM Users 
-                  WHERE Email = @Email AND Password = @Password";
-
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
+            using (OleDbConnection conn = GetConnection())
             {
-                AddParam(cmd, "@Email", email);
-                AddParam(cmd, "@Password", password);
-
                 conn.Open();
-                using (var reader = cmd.ExecuteReader())
+
+                string sql = @"SELECT * FROM Events WHERE EventID = @ID";
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                AddParam(cmd, "@ID", id);
+
+                using (OleDbDataReader reader = cmd.ExecuteReader())
                 {
                     if (reader.Read())
                     {
-                        return new User(
-                            reader.GetInt32(reader.GetOrdinal("UserID")),
-                            reader["Name"].ToString(),
-                            reader["Email"].ToString(),
-                            reader["Password"].ToString(),
-                            Convert.ToDateTime(reader["CreatedAt"])
-                        );
-                    }
-                }
-            }
-            return null;
-        }
-
-        // event methods
-
-        public List<Event> GetAllEvents()
-        {
-            var list = new List<Event>();
-            const string sql = @"SELECT * FROM Events ORDER BY EventDate ASC";
-
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
-            {
-                conn.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        list.Add(new Event(
-                            reader.GetInt32(reader.GetOrdinal("ID")),
-                            reader["ArtistName"].ToString(),
-                            reader["Venue"].ToString(),
-                            Convert.ToDateTime(reader["EventDate"]),
-                            Convert.ToInt32(reader["MaxCapacity"]),
-                            Convert.ToDouble(reader["TicketPrice"]),
-                            reader["ImagePath"].ToString(),
-                            reader["Description"].ToString()
-                        ));
-                    }
-                }
-            }
-
-            return list;
-        }
-
-        public Event GetEventById(int eventId)
-        {
-            const string sql =
-                @"SELECT * FROM Events WHERE ID = @ID";
-
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
-            {
-                AddParam(cmd, "@ID", eventId);
-
-                conn.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
-                    {
-                        return new Event(
-                            reader.GetInt32(reader.GetOrdinal("ID")),
-                            reader["ArtistName"].ToString(),
-                            reader["Venue"].ToString(),
-                            Convert.ToDateTime(reader["EventDate"]),
-                            Convert.ToInt32(reader["MaxCapacity"]),
-                            Convert.ToDouble(reader["TicketPrice"]),
-                            reader["ImagePath"].ToString(),
-                            reader["Description"].ToString()
-                        );
+                        return new Event
+                        {
+                            EventID = Convert.ToInt32(reader["EventID"]),
+                            ArtistName = reader["Artist"].ToString(),
+                            Venue = reader["Venue"].ToString(),
+                            EventDate = Convert.ToDateTime(reader["EventDate"]),
+                            TicketPrice = Convert.ToDouble(reader["Price"])
+                        };
                     }
                 }
             }
@@ -136,118 +148,93 @@ namespace TermProject
             return null;
         }
 
-        // rating methods
-
-        public bool InsertRating(Rating rating)
+        public bool AddTicket(Ticket ticket)
         {
-            const string sql =
-                @"INSERT INTO Ratings 
-                  (UserID, EventID, RatingAtmosphere, RatingSoundQuality, WrittenReview, RatingDate)
-                  VALUES (@UserID, @EventID, @RatingAtmosphere, @RatingSoundQuality, @WrittenReview, @RatingDate)";
-
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
+            using (OleDbConnection conn = GetConnection())
             {
-                AddParam(cmd, "@UserID", rating.UserID);
-                AddParam(cmd, "@EventID", rating.EventID);
-                AddParam(cmd, "@RatingAtmosphere", rating.RatingAtmosphere);
-                AddParam(cmd, "@RatingSoundQuality", rating.RatingSoundQuality);
-                AddParam(cmd, "@WrittenReview", rating.WrittenReview);
-                AddParam(cmd, "@RatingDate", rating.RatingDate);
-
                 conn.Open();
-                return cmd.ExecuteNonQuery() > 0;
-            }
-        }
 
-        public List<Rating> GetRatingsByEvent(int eventId)
-        {
-            var list = new List<Rating>();
-            const string sql =
-                @"SELECT * FROM Ratings 
-                  WHERE EventID = @EventID
-                  ORDER BY RatingDate DESC";
+                string sql = @"INSERT INTO Tickets (UserID, EventID, Seat, Quantity, PurchaseDate)
+                               VALUES (@UserID, @EventID, @Seat, @Quantity, @PurchaseDate)";
 
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
-            {
-                AddParam(cmd, "@EventID", eventId);
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
 
-                conn.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        list.Add(new Rating(
-                            reader.GetInt32(reader.GetOrdinal("RatingID")),
-                            Convert.ToInt32(reader["UserID"]),
-                            Convert.ToInt32(reader["EventID"]),
-                            Convert.ToInt32(reader["RatingAtmosphere"]),
-                            Convert.ToInt32(reader["RatingSoundQuality"]),
-                            reader["WrittenReview"].ToString(),
-                            Convert.ToDateTime(reader["RatingDate"])
-                        ));
-                    }
-                }
-            }
-
-            return list;
-        }
-
-        // ticket methods
-
-        public bool InsertTicket(Ticket ticket)
-        {
-            const string sql =
-                @"INSERT INTO Tickets 
-                  (UserID, EventID, Seat, Quantity, PurchaseDate)
-                  VALUES (@UserID, @EventID, @Seat, @Quantity, @PurchaseDate)";
-
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
-            {
                 AddParam(cmd, "@UserID", ticket.UserID);
                 AddParam(cmd, "@EventID", ticket.EventID);
                 AddParam(cmd, "@Seat", ticket.Seat);
                 AddParam(cmd, "@Quantity", ticket.Quantity);
                 AddParam(cmd, "@PurchaseDate", ticket.PurchaseDate);
 
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+        public bool UpdateTicket(Ticket ticket)
+        {
+            using (OleDbConnection conn = GetConnection())
+            {
                 conn.Open();
+
+                string sql = @"UPDATE Tickets
+                               SET Seat = @Seat,
+                                   Quantity = @Quantity
+                               WHERE TicketID = @TicketID";
+
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+
+                AddParam(cmd, "@Seat", ticket.Seat);
+                AddParam(cmd, "@Quantity", ticket.Quantity);
+                AddParam(cmd, "@TicketID", ticket.TicketID);
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+        public bool DeleteTicket(int ticketId)
+        {
+            using (OleDbConnection conn = GetConnection())
+            {
+                conn.Open();
+
+                string sql = @"DELETE FROM Tickets WHERE TicketID = @TicketID";
+
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                AddParam(cmd, "@TicketID", ticketId);
+
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
 
         public List<Ticket> GetTicketsByUser(int userId)
         {
-            var list = new List<Ticket>();
-            const string sql =
-                @"SELECT * FROM Tickets 
-                  WHERE UserID = @UserID
-                  ORDER BY PurchaseDate DESC";
+            List<Ticket> tickets = new List<Ticket>();
 
-            using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
+            using (OleDbConnection conn = GetConnection())
             {
+                conn.Open();
+
+                string sql = @"SELECT * FROM Tickets WHERE UserID = @UserID";
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
                 AddParam(cmd, "@UserID", userId);
 
-                conn.Open();
-                using (var reader = cmd.ExecuteReader())
+                using (OleDbDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        list.Add(new Ticket(
-                            reader.GetInt32(reader.GetOrdinal("TicketID")),
-                            Convert.ToInt32(reader["UserID"]),
-                            Convert.ToInt32(reader["EventID"]),
-                            reader["Seat"].ToString(),
-                            Convert.ToInt32(reader["Quantity"]),
-                            Convert.ToDateTime(reader["PurchaseDate"])
-                        ));
+                        tickets.Add(new Ticket
+                        {
+                            TicketID = Convert.ToInt32(reader["TicketID"]),
+                            UserID = Convert.ToInt32(reader["UserID"]),
+                            EventID = Convert.ToInt32(reader["EventID"]),
+                            Seat = reader["Seat"].ToString(),
+                            Quantity = Convert.ToInt32(reader["Quantity"]),
+                            PurchaseDate = Convert.ToDateTime(reader["PurchaseDate"])
+                        });
                     }
                 }
             }
 
-            return list;
+            return tickets;
         }
     }
 }
