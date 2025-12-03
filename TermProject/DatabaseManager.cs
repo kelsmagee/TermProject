@@ -236,5 +236,30 @@ namespace TermProject
 
             return tickets;
         }
+
+        // rating method
+        public bool InsertRating(Rating rating)
+        {
+            const string sql =
+                @"INSERT INTO Ratings 
+                  (UserID, EnjoymentRating, EventID, RatingAtmosphere, RatingSoundQuality, WrittenReview, RatingDate)
+                  VALUES (@UserID, @EventID, @RatingAtmosphere, @RatingSoundQuality, @WrittenReview, @RatingDate)";
+
+            using (var conn = GetConnection())
+            using (var cmd = new OleDbCommand(sql, conn))
+            {
+                AddParam(cmd, "@UserID", rating.UserID);
+                AddParam(cmd, "@EnjoymentRating", rating.RatingEnjoyment);
+                AddParam(cmd, "@EventID", rating.EventID);
+                AddParam(cmd, "@RatingAtmosphere", rating.RatingAtmosphere);
+                AddParam(cmd, "@RatingSoundQuality", rating.RatingSoundQuality);
+                AddParam(cmd, "@WrittenReview", rating.WrittenReview);
+                AddParam(cmd, "@RatingDate", rating.RatingDate);
+
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
     }
 }
