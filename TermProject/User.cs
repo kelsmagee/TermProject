@@ -9,18 +9,34 @@ namespace TermProject
     public class User
     {
         public int UserId { get; set; }
-        public string FullName { get; set; }
+        public string Name { get; set; }
         public string Email { get; set; }
         public string Password { get; set; }
-
-        public User() { }
-
-        public User(int id, string full, string email, string pass)
+        public DateTime CreatedAt { get; set; }
+        public User() 
         {
-            UserId = id;
-            FullName = full;
-            Email = email;
-            Password = pass;
+
         }
+
+        public User(string name, string email, string password)
+        {
+            Name = name;
+            Email = email;
+            Password = password;
+            CreatedAt = CreatedAt;
+        }
+        public User(int userId, string name, string email, string password, DateTime createdAt)
+        {
+            UserId = userId;
+            Name = name;
+            Email = email;
+            Password = password;
+            CreatedAt = createdAt;
+        }
+        public override string ToString()
+        {
+            return $"{Name} ({Email})";
+        }
+
     }
 }
