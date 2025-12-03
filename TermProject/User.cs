@@ -31,7 +31,7 @@ namespace TermProject
             Name = name;
             Email = email;
             Password = password;
-            CreatedAt = createdAt;
+            CreatedAt = DateTime.Now;
         }
         public override string ToString()
         {
