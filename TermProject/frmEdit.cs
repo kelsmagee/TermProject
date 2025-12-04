@@ -35,13 +35,11 @@ namespace TermProject
             lblDate.Text = evt.EventDate.ToShortDateString();
             lblPrice.Text = "$" + evt.TicketPrice.ToString("F2");
 
-            txtSeat.Text = currentTicket.Seat;
             numQuantity.Value = currentTicket.Quantity;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            currentTicket.Seat = txtSeat.Text;
             currentTicket.Quantity = (int)numQuantity.Value;
 
             bool success = db.UpdateTicket(currentTicket);

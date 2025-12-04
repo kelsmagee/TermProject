@@ -51,7 +51,7 @@ namespace TermProject
                 Label lbl = new Label();
                 lbl.Text = $"{ev.ArtistName} @ {ev.Venue}\n" +
                            $"Date: {ev.EventDate.ToShortDateString()}\n" +
-                           $"Seat: {t.Seat} | Qty: {t.Quantity}\n" +
+                           $"Qty: {t.Quantity}\n" +
                            $"Purchased: {t.PurchaseDate.ToShortDateString()}";
                 lbl.Font = new System.Drawing.Font("Segoe UI", 10F);
                 lbl.Location = new System.Drawing.Point(10, 10);

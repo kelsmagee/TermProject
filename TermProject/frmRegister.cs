@@ -67,7 +67,7 @@ namespace TermProject
                 MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Hide();
 
-                // open home page after account creation
+                // open login page after account creation
                 frmLogin loginForm = new frmLogin();
                 loginForm.Show();
 
@@ -96,7 +96,7 @@ namespace TermProject
         {
             frmLogin loginForm = new frmLogin();
             loginForm.Show();
-            this.Close();
+            this.Hide();
         }
 
         private void frmRegister_Load(object sender, EventArgs e)

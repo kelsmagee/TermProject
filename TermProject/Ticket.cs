@@ -12,12 +12,7 @@ namespace TermProject
 
         public int UserID { get; set; }
         public int EventID { get; set; }
-        public string Seat {  get; set; }
-       // public string EventName { get; set; }
-       // public DateTime EventDate { get; set; }
-       // public string ArtistName { get; set; }
-       // public string ImageURL { get; set; }
-       // public decimal Price { get; set; }
+        //public string Seat {  get; set; }     
         public int Quantity { get; set; }
         public DateTime PurchaseDate { get; set; }
 
@@ -34,21 +29,19 @@ namespace TermProject
       //      Price = price;
       //      Quantity = quantity;
        // }
-       public Ticket(int userId, int eventId, string seat, int quantity)
+       public Ticket(int userId, int eventId, int quantity)
         {
             UserID = userId;
             EventID = eventId;
-            Seat = seat;
             Quantity = quantity;
             PurchaseDate = DateTime.Now;
         }
 
-        public Ticket(int ticketId, int userId, int eventId, string seat, int quantity, DateTime purchaseDate)
+        public Ticket(int ticketId, int userId, int eventId, int quantity, DateTime purchaseDate)
         {
             TicketID = ticketId;
             UserID = userId;
             EventID = eventId;
-            Seat = seat;
             Quantity = quantity;
             PurchaseDate = purchaseDate;
         }

@@ -129,7 +129,7 @@ namespace TermProject
             {
                 conn.Open();
 
-                string sql = @"SELECT * FROM Events WHERE EventID = @ID";
+                string sql = @"SELECT * FROM Events WHERE [EventID] = ?";
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
                 AddParam(cmd, "@ID", id);
 
@@ -158,16 +158,19 @@ namespace TermProject
             {
                 conn.Open();
 
-                string sql = @"INSERT INTO Tickets (UserID, EventID, Seat, Quantity, PurchaseDate)
-                               VALUES (@UserID, @EventID, @Seat, @Quantity, @PurchaseDate)";
+                string sql = @"INSERT INTO Tickets ([UserID], [EventID], [Quantity], [PurchaseDate])
+                               VALUES (?, ?, ?, ?, ?)"; 
 
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
 
-                AddParam(cmd, "@UserID", ticket.UserID);
-                AddParam(cmd, "@EventID", ticket.EventID);
-                AddParam(cmd, "@Seat", ticket.Seat);
-                AddParam(cmd, "@Quantity", ticket.Quantity);
-                AddParam(cmd, "@PurchaseDate", ticket.PurchaseDate);
+                AddParam(cmd, "UserID", ticket.UserID);
+                AddParam(cmd, "EventID", ticket.EventID);
+                AddParam(cmd, "Quantity", ticket.Quantity);
+                //AddParam(cmd, "PurchaseDate", ticket.PurchaseDate);
+                OleDbParameter dateParam = new OleDbParameter();
+                dateParam.OleDbType = OleDbType.Date;
+                dateParam.Value = ticket.PurchaseDate;
+                cmd.Parameters.Add(dateParam);
 
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -180,13 +183,11 @@ namespace TermProject
                 conn.Open();
 
                 string sql = @"UPDATE Tickets
-                               SET Seat = @Seat,
-                                   Quantity = @Quantity
+                               SET Quantity = @Quantity
                                WHERE TicketID = @TicketID";
 
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
 
-                AddParam(cmd, "@Seat", ticket.Seat);
                 AddParam(cmd, "@Quantity", ticket.Quantity);
                 AddParam(cmd, "@TicketID", ticket.TicketID);
 
@@ -200,10 +201,10 @@ namespace TermProject
             {
                 conn.Open();
 
-                string sql = @"DELETE FROM Tickets WHERE TicketID = @TicketID";
+                string sql = @"DELETE FROM Tickets WHERE [TicketID] = ?";
 
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
-                AddParam(cmd, "@TicketID", ticketId);
+                AddParam(cmd, "TicketID", ticketId);
 
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -217,9 +218,9 @@ namespace TermProject
             {
                 conn.Open();
 
-                string sql = @"SELECT * FROM Tickets WHERE UserID = @UserID";
+                string sql = @"SELECT * FROM Tickets WHERE [UserID] = ?";
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
-                AddParam(cmd, "@UserID", userId);
+                AddParam(cmd, "UserID", userId);
 
                 using (OleDbDataReader reader = cmd.ExecuteReader())
                 {
@@ -230,7 +231,6 @@ namespace TermProject
                             TicketID = Convert.ToInt32(reader["TicketID"]),
                             UserID = Convert.ToInt32(reader["UserID"]),
                             EventID = Convert.ToInt32(reader["EventID"]),
-                            Seat = reader["Seat"].ToString(),
                             Quantity = Convert.ToInt32(reader["Quantity"]),
                             PurchaseDate = Convert.ToDateTime(reader["PurchaseDate"])
                         });

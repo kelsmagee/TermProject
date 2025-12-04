@@ -38,17 +38,12 @@ namespace TermProject
 
             private void btnPurchase_Click(object sender, EventArgs e)
             {
-                if (string.IsNullOrWhiteSpace(txtSeat.Text))
-                {
-                    MessageBox.Show("Please enter a seat number.");
-                    return;
-                }
+                
 
                 Ticket newTicket = new Ticket
                 {
                     UserID = currentUser.UserID,
                     EventID = currentEvent.EventID,
-                    Seat = txtSeat.Text.Trim(),
                     Quantity = (int)numQuantity.Value,
                     PurchaseDate = DateTime.Now
                 };
