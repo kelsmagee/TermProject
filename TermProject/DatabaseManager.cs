@@ -107,13 +107,17 @@ namespace TermProject
             {
                 conn.Open();
 
-                string sql = "INSERT INTO Users (Name, Email, Password, CreatedAt) VALUES (?, ?, ?, ?)";
+                string sql = "INSERT INTO Users ([Name], [Email], [Password], [CreatedAt]) VALUES (?, ?, ?, ?)";
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
 
-                AddParam(cmd, "@Name", user.Name);
-                AddParam(cmd, "@Email", user.Email);
-                AddParam(cmd, "@Password", user.Password);
-                AddParam(cmd, "@CreatedAt", user.CreatedAt);
+                AddParam(cmd, "Name", user.Name);
+                AddParam(cmd, "Email", user.Email);
+                AddParam(cmd, "Password", user.Password);
+                // DateTime
+                OleDbParameter dateParam = new OleDbParameter();
+                dateParam.OleDbType = OleDbType.Date;
+                dateParam.Value = user.CreatedAt;
+                cmd.Parameters.Add(dateParam);
 
                 return cmd.ExecuteNonQuery() > 0;
             }
