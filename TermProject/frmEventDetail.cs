@@ -14,11 +14,15 @@ namespace TermProject
     public partial class frmEventDetail : Form
     {
         private Event currentEvent;
+        private User currentUser;
+        private DatabaseManager db;
 
-        public frmEventDetail(Event selectedEvent)
+        public frmEventDetail(Event selectedEvent, User user)
         {
             InitializeComponent();
             currentEvent = selectedEvent;
+            currentUser = user;
+            db = new DatabaseManager();
         }
 
         private void frmEventDetail_Load(object sender, EventArgs e)
@@ -52,15 +56,17 @@ namespace TermProject
 
         private void btnBuyTickets_Click(object sender, EventArgs e)
         {
-           // frmBuyTicket buy = new frmBuyTicket(currentEvent, currentUser);
-           // buy.ShowDialog();
+            frmBuyTicket buy = new frmBuyTicket(currentEvent, currentUser);
+            buy.ShowDialog();
 
         }
 
         private void btnReviews_Click(object sender, EventArgs e)
         {
-           // frmReview reviewForm = new frmReview(currentEvent.EventID);
-           // reviewForm.ShowDialog();
+            //frmReview reviewForm = new frmReview(currentEvent.EventID, currentUser);
+            //reviewForm.ShowDialog();
+            // need to add in form to view reviews, one above brings to form to write review
+
         }
     }
 }

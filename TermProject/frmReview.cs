@@ -13,7 +13,7 @@ namespace TermProject
     public partial class frmReview : Form
     {
         private int eventId;
-        private int userId;
+        //private int userId;
         private User currentUser;
         DatabaseManager db = new DatabaseManager();
 
@@ -21,11 +21,11 @@ namespace TermProject
         {
             InitializeComponent();
         }
-        public frmReview(int eventId, int userId, User user)
+        public frmReview(int eventId, User user)
         {
             InitializeComponent();
             this.eventId = eventId;
-            this.userId = userId;
+            //this.userId = userId;
             this.currentUser = user;    
         }
         private void btnSubmitReview_Click(object sender, EventArgs e)
@@ -43,25 +43,25 @@ namespace TermProject
                 return;
             }
 
-            if (!int.TryParse(enjoymentRating, out int enjoyment) || enjoyment < 1 || enjoyment > 5)
+            if (!int.TryParse(enjoymentRating, out int enjoyment) || enjoyment < 1 || enjoyment > 10)
             {
-                MessageBox.Show("Enjoyment rating must be an integer between 1 and 5.");
+                MessageBox.Show("Enjoyment rating must be an integer between 1 and 10.");
                 return;
             }
-            if (!int.TryParse(atmosphereRating, out int atmosphere) || atmosphere < 1 || atmosphere > 5)
+            if (!int.TryParse(atmosphereRating, out int atmosphere) || atmosphere < 1 || atmosphere > 10)
             {
-                MessageBox.Show("Atmosphere rating must be an integer between 1 and 5.");
+                MessageBox.Show("Atmosphere rating must be an integer between 1 and 10.");
                 return;
             }
-            if (!int.TryParse(soundRating, out int sound) || sound < 1 || sound > 5)
+            if (!int.TryParse(soundRating, out int sound) || sound < 1 || sound > 10)
             {
-                MessageBox.Show("Sound rating must be an integer between 1 and 5.");
+                MessageBox.Show("Sound rating must be an integer between 1 and 10.");
                 return;
             }
             Rating newReview = new Rating
             {
                 EventID = this.eventId,
-                UserID = this.userId,
+                //UserID = this.userId,
                 RatingEnjoyment = enjoyment,
                 RatingAtmosphere = atmosphere,
                 RatingSoundQuality = sound,

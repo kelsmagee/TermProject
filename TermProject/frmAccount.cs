@@ -82,9 +82,21 @@ namespace TermProject
                     }
                 };
 
+                Button btnReview = new Button();
+                btnReview.Text = "Write Review";
+                btnReview.Location = new System.Drawing.Point(450, 85);
+                btnReview.Width = 120;
+                btnReview.Click += (s, e) =>
+                {
+                    frmReview reviewForm = new frmReview();
+                    reviewForm.ShowDialog();
+                    LoadUserTickets();
+                };
+
                 panel.Controls.Add(lbl);
                 panel.Controls.Add(btnEdit);
                 panel.Controls.Add(btnCancel);
+                panel.Controls.Add(btnReview);
 
                 flowTickets.Controls.Add(panel);
             }

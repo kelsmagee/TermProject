@@ -128,28 +128,29 @@ namespace TermProject
             using (OleDbConnection conn = GetConnection())
             {
                 conn.Open();
-
-                string sql = @"SELECT * FROM Events WHERE [EventID] = ?";
-                OleDbCommand cmd = new OleDbCommand(sql, conn);
-                AddParam(cmd, "@ID", id);
-
-                using (OleDbDataReader reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
+                string sql = @"SELECT [ID], [ArtistName], [Venue], [EventDate], [MaxCapacity], [TicketPrice], [ImagePath], [Description] 
+                          FROM Events WHERE [ID] = ?"; OleDbCommand cmd = new OleDbCommand(sql, conn);
+                AddParam(cmd, "ID", id);
+                
+                    using (OleDbDataReader reader = cmd.ExecuteReader())
                     {
-                        return new Event
+                        if (reader.Read())
                         {
-                            EventID = Convert.ToInt32(reader["EventID"]),
-                            ArtistName = reader["Artist"].ToString(),
-                            Venue = reader["Venue"].ToString(),
-                            EventDate = Convert.ToDateTime(reader["EventDate"]),
-                            TicketPrice = Convert.ToDouble(reader["Price"])
-                        };
+                            return new Event
+                            {
+                                EventID = Convert.ToInt32(reader["ID"]),
+                                ArtistName = reader["ArtistName"].ToString(),
+                                Venue = reader["Venue"].ToString(),
+                                EventDate = Convert.ToDateTime(reader["EventDate"]),
+                                MaxCapacity = Convert.ToInt32(reader["MaxCapacity"]),
+                                TicketPrice = Convert.ToDouble(reader["TicketPrice"]),
+                                ImagePath = reader["ImagePath"].ToString() ?? "",
+                                Description = reader["Description"].ToString() ?? ""
+                            };
+                        }
                     }
-                }
+                return null;
             }
-
-            return null;
         }
 
         public bool AddTicket(Ticket ticket)
@@ -159,14 +160,14 @@ namespace TermProject
                 conn.Open();
 
                 string sql = @"INSERT INTO Tickets ([UserID], [EventID], [Quantity], [PurchaseDate])
-                               VALUES (?, ?, ?, ?, ?)"; 
+                               VALUES (?, ?, ?, ?)";
 
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
 
                 AddParam(cmd, "UserID", ticket.UserID);
                 AddParam(cmd, "EventID", ticket.EventID);
                 AddParam(cmd, "Quantity", ticket.Quantity);
-                //AddParam(cmd, "PurchaseDate", ticket.PurchaseDate);
+
                 OleDbParameter dateParam = new OleDbParameter();
                 dateParam.OleDbType = OleDbType.Date;
                 dateParam.Value = ticket.PurchaseDate;
@@ -244,26 +245,60 @@ namespace TermProject
         // rating method
         public bool InsertRating(Rating rating)
         {
-            const string sql =
-                @"INSERT INTO Ratings 
-                  (UserID, EnjoymentRating, EventID, RatingAtmosphere, RatingSoundQuality, WrittenReview, RatingDate)
-                  VALUES (@UserID, @EventID, @RatingAtmosphere, @RatingSoundQuality, @WrittenReview, @RatingDate)";
-
             using (var conn = GetConnection())
-            using (var cmd = new OleDbCommand(sql, conn))
             {
-                AddParam(cmd, "@UserID", rating.UserID);
-                AddParam(cmd, "@EnjoymentRating", rating.RatingEnjoyment);
-                AddParam(cmd, "@EventID", rating.EventID);
-                AddParam(cmd, "@RatingAtmosphere", rating.RatingAtmosphere);
-                AddParam(cmd, "@RatingSoundQuality", rating.RatingSoundQuality);
-                AddParam(cmd, "@WrittenReview", rating.WrittenReview);
-                AddParam(cmd, "@RatingDate", rating.RatingDate);
-
                 conn.Open();
-                return cmd.ExecuteNonQuery() > 0;
+                const string sql =
+                @"INSERT INTO Ratings 
+                ([UserID], [EnjoymentRating], [EventID], [RatingAtmosphere], [RatingSoundQuality], [WrittenReview], [RatingDate])
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+                using (var cmd = new OleDbCommand(sql, conn))
+                {
+                    AddParam(cmd, "@UserID", rating.UserID);
+                    AddParam(cmd, "@EnjoymentRating", rating.RatingEnjoyment);
+                    AddParam(cmd, "@EventID", rating.EventID);
+                    AddParam(cmd, "@RatingAtmosphere", rating.RatingAtmosphere);
+                    AddParam(cmd, "@RatingSoundQuality", rating.RatingSoundQuality);
+                    AddParam(cmd, "@WrittenReview", rating.WrittenReview);
+                    //AddParam(cmd, "@RatingDate", rating.RatingDate);
+                    OleDbParameter dateParam = new OleDbParameter();
+                    dateParam.OleDbType = OleDbType.Date;
+                    dateParam.Value = rating.RatingDate;
+                    cmd.Parameters.Add(dateParam);
+
+                    return cmd.ExecuteNonQuery() > 0;
+                }
             }
         }
+        // get all events
+        public List<Event> GetAllEvents()
+        {
+            List<Event> events = new List<Event>();
+            using (OleDbConnection conn = GetConnection())
+            {
+                conn.Open();
+                string sql = "SELECT * FROM Events";
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
 
+                using (OleDbDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        events.Add(new Event
+                        {
+                            EventID = Convert.ToInt32(reader["ID"]),
+                            ArtistName = reader["ArtistName"].ToString(),
+                            Venue = reader["Venue"].ToString(),
+                            EventDate = Convert.ToDateTime(reader["EventDate"]),
+                            TicketPrice = Convert.ToDouble(reader["TicketPrice"]),
+                            ImagePath = reader["ImagePath"].ToString() ?? "",
+                            Description = reader["Description"].ToString() ?? ""
+                        });
+                    }
+                }
+            }
+            return events;
+        }
     }
 }

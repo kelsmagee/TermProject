@@ -45,12 +45,12 @@ namespace TermProject
             }
 
             // Success — log in user
-            //frmMain main = new frmMain(user); // Sedley needs to create main form
+            this.Hide();
+            frmMain main = new frmMain(user); // Sedley needs to create main form
             
             //frmMain main = new frmMain(); // Sedley needs to create main form
 
-            this.Hide();
-            //main.ShowDialog();
+            main.ShowDialog();
             this.Show();
         }
 
