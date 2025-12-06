@@ -14,6 +14,8 @@ namespace TermProject
     {
         private User currentUser;
         private DatabaseManager db;
+        private int eventId;
+
         public frmMain(User user)
         {
             InitializeComponent();
@@ -70,6 +72,12 @@ namespace TermProject
             {
                 MessageBox.Show("Please select an event to view details.", "No Event Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void btnChartData_Click(object sender, EventArgs e)
+        {
+            ChartData data = new ChartData(eventId, currentUser);
+            data.ChartCreation(currentUser, eventId);
         }
     }
 }
