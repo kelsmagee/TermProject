@@ -38,22 +38,43 @@ namespace TermProject
             lblDate.Text = "Date: " + currentEvent.EventDate.ToShortDateString();
             lblPrice.Text = "Price: $" + currentEvent.TicketPrice.ToString("F2");
 
-            // --- Load event image if available ---
+            //// --- Load event image if available ---
+            //try
+            //{
+            //    if (!string.IsNullOrWhiteSpace(currentEvent.ImagePath) &&
+            //        System.IO.File.Exists(currentEvent.ImagePath))
+            //    {
+            //        picEvent.Image = Image.FromFile(currentEvent.ImagePath);
+            //        picEvent.SizeMode = PictureBoxSizeMode.StretchImage;
+            //    }
+            //}
+            //catch
+            //{
+            //    // silently ignore missing images
+            //}
+
+            LoadImage(currentEvent.ImagePath);
+        }
+        private void LoadImage(string imageURL)
+        {
             try
             {
-                if (!string.IsNullOrWhiteSpace(currentEvent.ImagePath) &&
-                    System.IO.File.Exists(currentEvent.ImagePath))
+                if (!string.IsNullOrWhiteSpace(imageURL))
                 {
-                    picEvent.Image = Image.FromFile(currentEvent.ImagePath);
-                    picEvent.SizeMode = PictureBoxSizeMode.StretchImage;
+                    picEvent.SizeMode = PictureBoxSizeMode.Zoom;
+                    picEvent.Load(imageURL);
+                }
+                else
+                {
+                    picEvent.Image = null; // clear image if URL is empty
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // silently ignore missing images
+                MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error");
+                picEvent.Image = null; // Clear image if error
             }
         }
-
         private void btnBuyTickets_Click(object sender, EventArgs e)
         {
             frmBuyTicket buy = new frmBuyTicket(currentEvent, currentUser);
@@ -63,10 +84,14 @@ namespace TermProject
 
         private void btnReviews_Click(object sender, EventArgs e)
         {
-            //frmReview reviewForm = new frmReview(currentEvent.EventID, currentUser);
-            //reviewForm.ShowDialog();
-            // need to add in form to view reviews, one above brings to form to write review
-
+            List<Rating> reviews = db.GetRatingsByEvent(currentEvent.EventID);
+            if (reviews.Count == 0)
+            {
+                MessageBox.Show("There are no reviews for this event yet.", "No Reviews", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            frmViewReviews reviewsForm = new frmViewReviews(currentEvent.EventID, currentUser);
+            reviewsForm.ShowDialog();
         }
     }
 }

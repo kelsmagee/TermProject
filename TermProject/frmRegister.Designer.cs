@@ -44,27 +44,25 @@
             // lblConfirmPW
             // 
             this.lblConfirmPW.AutoSize = true;
-            this.lblConfirmPW.Location = new System.Drawing.Point(15, 280);
-            this.lblConfirmPW.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmPW.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmPW.Location = new System.Drawing.Point(-1, 179);
             this.lblConfirmPW.Name = "lblConfirmPW";
-            this.lblConfirmPW.Size = new System.Drawing.Size(141, 20);
+            this.lblConfirmPW.Size = new System.Drawing.Size(107, 15);
             this.lblConfirmPW.TabIndex = 55;
             this.lblConfirmPW.Text = "Confirm Password:";
             // 
             // txtConfirmPassword
             // 
-            this.txtConfirmPassword.Location = new System.Drawing.Point(156, 275);
-            this.txtConfirmPassword.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtConfirmPassword.Location = new System.Drawing.Point(104, 179);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.Size = new System.Drawing.Size(294, 26);
+            this.txtConfirmPassword.Size = new System.Drawing.Size(197, 20);
             this.txtConfirmPassword.TabIndex = 3;
             // 
             // btnLogin
             // 
-            this.btnLogin.Location = new System.Drawing.Point(182, 18);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnLogin.Location = new System.Drawing.Point(121, 12);
             this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(290, 35);
+            this.btnLogin.Size = new System.Drawing.Size(193, 23);
             this.btnLogin.TabIndex = 6;
             this.btnLogin.Text = "Already have an account? Login";
             this.btnLogin.UseVisualStyleBackColor = true;
@@ -72,10 +70,9 @@
             // 
             // btnCreateAcct
             // 
-            this.btnCreateAcct.Location = new System.Drawing.Point(166, 340);
-            this.btnCreateAcct.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnCreateAcct.Location = new System.Drawing.Point(111, 221);
             this.btnCreateAcct.Name = "btnCreateAcct";
-            this.btnCreateAcct.Size = new System.Drawing.Size(174, 35);
+            this.btnCreateAcct.Size = new System.Drawing.Size(116, 23);
             this.btnCreateAcct.TabIndex = 4;
             this.btnCreateAcct.Text = "Create Account";
             this.btnCreateAcct.UseVisualStyleBackColor = true;
@@ -83,37 +80,35 @@
             // 
             // txtEmail
             // 
-            this.txtEmail.Location = new System.Drawing.Point(154, 172);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtEmail.Location = new System.Drawing.Point(103, 112);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(295, 26);
+            this.txtEmail.Size = new System.Drawing.Size(198, 20);
             this.txtEmail.TabIndex = 1;
             // 
             // txtFullName
             // 
-            this.txtFullName.Location = new System.Drawing.Point(154, 132);
-            this.txtFullName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtFullName.Location = new System.Drawing.Point(103, 86);
             this.txtFullName.Name = "txtFullName";
-            this.txtFullName.Size = new System.Drawing.Size(295, 26);
+            this.txtFullName.Size = new System.Drawing.Size(198, 20);
             this.txtFullName.TabIndex = 0;
             // 
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
-            this.lblEmail.Location = new System.Drawing.Point(105, 172);
-            this.lblEmail.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmail.Location = new System.Drawing.Point(67, 114);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(52, 20);
+            this.lblEmail.Size = new System.Drawing.Size(39, 15);
             this.lblEmail.TabIndex = 48;
             this.lblEmail.Text = "Email:";
             // 
             // lblFullName
             // 
             this.lblFullName.AutoSize = true;
-            this.lblFullName.Location = new System.Drawing.Point(66, 143);
-            this.lblFullName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFullName.Location = new System.Drawing.Point(42, 88);
             this.lblFullName.Name = "lblFullName";
-            this.lblFullName.Size = new System.Drawing.Size(84, 20);
+            this.lblFullName.Size = new System.Drawing.Size(64, 15);
             this.lblFullName.TabIndex = 42;
             this.lblFullName.Text = "Full Name:";
             // 
@@ -121,36 +116,34 @@
             // 
             this.lblCreateAccount.AutoSize = true;
             this.lblCreateAccount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCreateAccount.Location = new System.Drawing.Point(160, 82);
-            this.lblCreateAccount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCreateAccount.Location = new System.Drawing.Point(107, 53);
             this.lblCreateAccount.Name = "lblCreateAccount";
-            this.lblCreateAccount.Size = new System.Drawing.Size(197, 29);
+            this.lblCreateAccount.Size = new System.Drawing.Size(139, 20);
             this.lblCreateAccount.TabIndex = 41;
             this.lblCreateAccount.Text = "Create Account:";
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(154, 235);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtPassword.Location = new System.Drawing.Point(103, 153);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(294, 26);
+            this.txtPassword.Size = new System.Drawing.Size(197, 20);
             this.txtPassword.TabIndex = 2;
             // 
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(63, 240);
-            this.lblPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPassword.Location = new System.Drawing.Point(46, 155);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(82, 20);
+            this.lblPassword.Size = new System.Drawing.Size(60, 15);
             this.lblPassword.TabIndex = 38;
             this.lblPassword.Text = "Password:";
             // 
             // frmRegister
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(508, 423);
+            this.ClientSize = new System.Drawing.Size(339, 275);
             this.Controls.Add(this.lblConfirmPW);
             this.Controls.Add(this.txtConfirmPassword);
             this.Controls.Add(this.btnLogin);
@@ -162,9 +155,8 @@
             this.Controls.Add(this.lblCreateAccount);
             this.Controls.Add(this.txtPassword);
             this.Controls.Add(this.lblPassword);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmRegister";
-            this.Text = "Form1";
+            this.Text = "Register for Tickly";
             this.Load += new System.EventHandler(this.frmRegister_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -65,7 +65,7 @@ namespace TermProject
             if (isCreated)
             {
                 MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.Hide();
+                this.Close();
 
                 // open login page after account creation
                 frmLogin loginForm = new frmLogin();

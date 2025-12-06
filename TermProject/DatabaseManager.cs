@@ -119,6 +119,8 @@ namespace TermProject
                 dateParam.Value = user.CreatedAt;
                 cmd.Parameters.Add(dateParam);
 
+                int rowsAffected = cmd.ExecuteNonQuery();
+
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
@@ -242,35 +244,45 @@ namespace TermProject
             return tickets;
         }
 
-        // rating method
         public bool InsertRating(Rating rating)
         {
-            using (var conn = GetConnection())
+            try
             {
-                conn.Open();
-                const string sql =
-                @"INSERT INTO Ratings 
-                ([UserID], [EnjoymentRating], [EventID], [RatingAtmosphere], [RatingSoundQuality], [WrittenReview], [RatingDate])
-                VALUES (?, ?, ?, ?, ?, ?, ?)";
-
-                using (var cmd = new OleDbCommand(sql, conn))
+                using (var conn = GetConnection())
                 {
-                    AddParam(cmd, "@UserID", rating.UserID);
-                    AddParam(cmd, "@EnjoymentRating", rating.RatingEnjoyment);
-                    AddParam(cmd, "@EventID", rating.EventID);
-                    AddParam(cmd, "@RatingAtmosphere", rating.RatingAtmosphere);
-                    AddParam(cmd, "@RatingSoundQuality", rating.RatingSoundQuality);
-                    AddParam(cmd, "@WrittenReview", rating.WrittenReview);
-                    //AddParam(cmd, "@RatingDate", rating.RatingDate);
-                    OleDbParameter dateParam = new OleDbParameter();
-                    dateParam.OleDbType = OleDbType.Date;
-                    dateParam.Value = rating.RatingDate;
-                    cmd.Parameters.Add(dateParam);
+                    conn.Open();
 
-                    return cmd.ExecuteNonQuery() > 0;
+                    string sql = @"INSERT INTO Ratings 
+                          ([RatingEnjoyment], [UserID], [EventID], [RatingAtmosphere], [RatingSoundQuality], [WrittenReview], [RatingDate])
+                          VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+                    using (var cmd = new OleDbCommand(sql, conn))
+                    {
+                        AddParam(cmd, "RatingEnjoyment", rating.RatingEnjoyment);
+                        AddParam(cmd, "UserID", rating.UserID);
+                        AddParam(cmd, "EventID", rating.EventID);
+                        AddParam(cmd, "RatingAtmosphere", rating.RatingAtmosphere);
+                        AddParam(cmd, "RatingSoundQuality", rating.RatingSoundQuality);
+                        AddParam(cmd, "WrittenReview", rating.WrittenReview);
+
+                        OleDbParameter dateParam = new OleDbParameter();
+                        dateParam.OleDbType = OleDbType.Date;
+                        dateParam.Value = rating.RatingDate;
+                        cmd.Parameters.Add(dateParam);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        return rowsAffected > 0;
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error submitting rating: {ex.Message}", "Database Error");
+                return false;
+            }
         }
+
         // get all events
         public List<Event> GetAllEvents()
         {
@@ -278,7 +290,7 @@ namespace TermProject
             using (OleDbConnection conn = GetConnection())
             {
                 conn.Open();
-                string sql = "SELECT * FROM Events";
+                string sql = "SELECT [ID], [ArtistName], [Venue], [EventDate], [MaxCapacity], [TicketPrice], [ImagePath], [Description] FROM Events";
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
 
                 using (OleDbDataReader reader = cmd.ExecuteReader())
@@ -299,6 +311,36 @@ namespace TermProject
                 }
             }
             return events;
+        }
+        // get all reviews for an event
+        public List<Rating> GetRatingsByEvent(int eventId)
+        {
+            List<Rating> ratings = new List<Rating>();
+            using (OleDbConnection conn = GetConnection())
+            {
+                conn.Open();
+                string sql = "SELECT * FROM Ratings WHERE [EventID] = ?";
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                AddParam(cmd, "EventID", eventId);
+                using (OleDbDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        ratings.Add(new Rating
+                        {
+                            RatingID = Convert.ToInt32(reader["RatingID"]),
+                            UserID = Convert.ToInt32(reader["UserID"]),
+                            EventID = Convert.ToInt32(reader["EventID"]),
+                            RatingEnjoyment = Convert.ToInt32(reader["RatingEnjoyment"]),
+                            RatingAtmosphere = Convert.ToInt32(reader["RatingAtmosphere"]),
+                            RatingSoundQuality = Convert.ToInt32(reader["RatingSoundQuality"]),
+                            WrittenReview = reader["WrittenReview"].ToString(),
+                            RatingDate = Convert.ToDateTime(reader["RatingDate"])
+                        });
+                    }
+                }
+            }
+            return ratings;
         }
     }
 }

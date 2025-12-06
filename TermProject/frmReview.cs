@@ -13,19 +13,13 @@ namespace TermProject
     public partial class frmReview : Form
     {
         private int eventId;
-        //private int userId;
         private User currentUser;
         DatabaseManager db = new DatabaseManager();
 
-        public frmReview()
-        {
-            InitializeComponent();
-        }
         public frmReview(int eventId, User user)
         {
             InitializeComponent();
             this.eventId = eventId;
-            //this.userId = userId;
             this.currentUser = user;    
         }
         private void btnSubmitReview_Click(object sender, EventArgs e)
@@ -61,7 +55,7 @@ namespace TermProject
             Rating newReview = new Rating
             {
                 EventID = this.eventId,
-                //UserID = this.userId,
+                UserID = this.currentUser.UserID,
                 RatingEnjoyment = enjoyment,
                 RatingAtmosphere = atmosphere,
                 RatingSoundQuality = sound,

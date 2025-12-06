@@ -41,16 +41,16 @@ namespace TermProject
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+           DialogResult result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-            if (DialogResult == DialogResult.Yes)
+            if (result == DialogResult.Yes)
             {
                 currentUser = null;
+                frmLogin LoginForm = new frmLogin();
+                LoginForm.Show();
+
                 this.Close();
             }
-
-            frmLogin LoginForm = new frmLogin();
-            this.Hide();
         }
 
         private void btnEventDetails_Click(object sender, EventArgs e)

@@ -47,9 +47,6 @@ namespace TermProject
             // Success — log in user
             this.Hide();
             frmMain main = new frmMain(user); // Sedley needs to create main form
-            
-            //frmMain main = new frmMain(); // Sedley needs to create main form
-
             main.ShowDialog();
             this.Show();
         }

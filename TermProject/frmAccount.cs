@@ -88,7 +88,7 @@ namespace TermProject
                 btnReview.Width = 120;
                 btnReview.Click += (s, e) =>
                 {
-                    frmReview reviewForm = new frmReview();
+                    frmReview reviewForm = new frmReview(t.EventID, currentUser);
                     reviewForm.ShowDialog();
                     LoadUserTickets();
                 };
