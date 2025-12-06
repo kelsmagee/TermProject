@@ -156,6 +156,7 @@
             this.Controls.Add(this.txtPassword);
             this.Controls.Add(this.lblPassword);
             this.Name = "frmRegister";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Register for Tickly";
             this.Load += new System.EventHandler(this.frmRegister_Load);
             this.ResumeLayout(false);

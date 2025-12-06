@@ -31,6 +31,15 @@ namespace TermProject
             List<Event> events = db.GetAllEvents();
             dgvEvents.DataSource = events;
 
+            // format dgvEvents
+            dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvEvents.Columns["ArtistName"].HeaderText = "Artist";
+            dgvEvents.Columns["EventDate"].HeaderText = "Date";
+            dgvEvents.Columns["TicketPrice"].HeaderText = "Ticket Price";
+            dgvEvents.Columns["TicketPrice"].DefaultCellStyle.Format = "c";
+
+            dgvEvents.Columns["Description"].Visible = false;
             dgvEvents.Columns["EventID"].Visible = false;
             dgvEvents.Columns["MaxCapacity"].Visible = false;
             dgvEvents.Columns["ImagePath"].Visible = false;

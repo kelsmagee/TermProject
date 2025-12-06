@@ -45,19 +45,17 @@
             // lblOptional
             // 
             this.lblOptional.AutoSize = true;
-            this.lblOptional.Location = new System.Drawing.Point(42, 329);
-            this.lblOptional.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblOptional.Location = new System.Drawing.Point(28, 257);
             this.lblOptional.Name = "lblOptional";
-            this.lblOptional.Size = new System.Drawing.Size(78, 20);
+            this.lblOptional.Size = new System.Drawing.Size(52, 13);
             this.lblOptional.TabIndex = 18;
             this.lblOptional.Text = "(Optional)";
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(600, 32);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnCancel.Location = new System.Drawing.Point(405, 6);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(112, 35);
+            this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 17;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
@@ -65,38 +63,34 @@
             // 
             // txtEnjoymentRating
             // 
-            this.txtEnjoymentRating.Location = new System.Drawing.Point(207, 63);
-            this.txtEnjoymentRating.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtEnjoymentRating.Location = new System.Drawing.Point(138, 84);
             this.txtEnjoymentRating.Name = "txtEnjoymentRating";
-            this.txtEnjoymentRating.Size = new System.Drawing.Size(76, 26);
+            this.txtEnjoymentRating.Size = new System.Drawing.Size(52, 20);
             this.txtEnjoymentRating.TabIndex = 12;
             // 
             // lblReview
             // 
             this.lblReview.AutoSize = true;
             this.lblReview.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblReview.Location = new System.Drawing.Point(34, 14);
-            this.lblReview.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblReview.Location = new System.Drawing.Point(12, 9);
             this.lblReview.Name = "lblReview";
-            this.lblReview.Size = new System.Drawing.Size(162, 29);
+            this.lblReview.Size = new System.Drawing.Size(107, 20);
             this.lblReview.TabIndex = 15;
             this.lblReview.Text = "Enter Review:";
             // 
             // txtReview
             // 
-            this.txtReview.Location = new System.Drawing.Point(40, 146);
-            this.txtReview.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtReview.Location = new System.Drawing.Point(27, 138);
             this.txtReview.Name = "txtReview";
-            this.txtReview.Size = new System.Drawing.Size(670, 176);
+            this.txtReview.Size = new System.Drawing.Size(448, 116);
             this.txtReview.TabIndex = 14;
             this.txtReview.Text = "";
             // 
             // btnSubmitReview
             // 
-            this.btnSubmitReview.Location = new System.Drawing.Point(496, 334);
-            this.btnSubmitReview.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnSubmitReview.Location = new System.Drawing.Point(331, 260);
             this.btnSubmitReview.Name = "btnSubmitReview";
-            this.btnSubmitReview.Size = new System.Drawing.Size(216, 35);
+            this.btnSubmitReview.Size = new System.Drawing.Size(144, 23);
             this.btnSubmitReview.TabIndex = 13;
             this.btnSubmitReview.Text = "Submit Review";
             this.btnSubmitReview.UseVisualStyleBackColor = true;
@@ -104,55 +98,50 @@
             // 
             // txtSoundRating
             // 
-            this.txtSoundRating.Location = new System.Drawing.Point(207, 102);
-            this.txtSoundRating.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtSoundRating.Location = new System.Drawing.Point(138, 109);
             this.txtSoundRating.Name = "txtSoundRating";
-            this.txtSoundRating.Size = new System.Drawing.Size(76, 26);
+            this.txtSoundRating.Size = new System.Drawing.Size(52, 20);
             this.txtSoundRating.TabIndex = 37;
             // 
             // lblSoundRating
             // 
             this.lblSoundRating.AutoSize = true;
-            this.lblSoundRating.Location = new System.Drawing.Point(48, 106);
-            this.lblSoundRating.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSoundRating.Location = new System.Drawing.Point(32, 112);
             this.lblSoundRating.Name = "lblSoundRating";
-            this.lblSoundRating.Size = new System.Drawing.Size(149, 20);
+            this.lblSoundRating.Size = new System.Drawing.Size(100, 13);
             this.lblSoundRating.TabIndex = 36;
             this.lblSoundRating.Text = "Rate Sound (0-10): ";
             // 
             // txtAtmosphereRating
             // 
-            this.txtAtmosphereRating.Location = new System.Drawing.Point(523, 99);
-            this.txtAtmosphereRating.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtAtmosphereRating.Location = new System.Drawing.Point(349, 107);
             this.txtAtmosphereRating.Name = "txtAtmosphereRating";
-            this.txtAtmosphereRating.Size = new System.Drawing.Size(76, 26);
+            this.txtAtmosphereRating.Size = new System.Drawing.Size(52, 20);
             this.txtAtmosphereRating.TabIndex = 35;
             // 
             // lblAtmosphereRating
             // 
             this.lblAtmosphereRating.AutoSize = true;
-            this.lblAtmosphereRating.Location = new System.Drawing.Point(326, 102);
-            this.lblAtmosphereRating.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAtmosphereRating.Location = new System.Drawing.Point(217, 109);
             this.lblAtmosphereRating.Name = "lblAtmosphereRating";
-            this.lblAtmosphereRating.Size = new System.Drawing.Size(189, 20);
+            this.lblAtmosphereRating.Size = new System.Drawing.Size(125, 13);
             this.lblAtmosphereRating.TabIndex = 34;
             this.lblAtmosphereRating.Text = "Rate Atmosphere (0-10): ";
             // 
             // lblRatingEnjoyment
             // 
             this.lblRatingEnjoyment.AutoSize = true;
-            this.lblRatingEnjoyment.Location = new System.Drawing.Point(25, 66);
-            this.lblRatingEnjoyment.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblRatingEnjoyment.Location = new System.Drawing.Point(17, 86);
             this.lblRatingEnjoyment.Name = "lblRatingEnjoyment";
-            this.lblRatingEnjoyment.Size = new System.Drawing.Size(171, 20);
+            this.lblRatingEnjoyment.Size = new System.Drawing.Size(114, 13);
             this.lblRatingEnjoyment.TabIndex = 33;
             this.lblRatingEnjoyment.Text = "Rate enjoyment (0-10):";
             // 
             // lblFillArtistAndVenue
             // 
             this.lblFillArtistAndVenue.AutoSize = true;
-            this.lblFillArtistAndVenue.Location = new System.Drawing.Point(229, 19);
-            this.lblFillArtistAndVenue.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFillArtistAndVenue.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFillArtistAndVenue.Location = new System.Drawing.Point(12, 39);
             this.lblFillArtistAndVenue.Name = "lblFillArtistAndVenue";
             this.lblFillArtistAndVenue.Size = new System.Drawing.Size(140, 20);
             this.lblFillArtistAndVenue.TabIndex = 38;
@@ -160,9 +149,9 @@
             // 
             // frmReview
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(738, 411);
+            this.ClientSize = new System.Drawing.Size(492, 301);
             this.Controls.Add(this.lblFillArtistAndVenue);
             this.Controls.Add(this.txtSoundRating);
             this.Controls.Add(this.lblSoundRating);
@@ -175,7 +164,6 @@
             this.Controls.Add(this.lblReview);
             this.Controls.Add(this.txtReview);
             this.Controls.Add(this.btnSubmitReview);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmReview";
             this.Text = "Review";
             this.Load += new System.EventHandler(this.frmReview_Load);

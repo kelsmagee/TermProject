@@ -51,6 +51,13 @@ namespace TermProject
                 List<Rating> reviews = db.GetRatingsByEvent(eventId);
                 dgvReviews.DataSource = reviews;
 
+                dgvReviews.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                dgvReviews.Columns["RatingEnjoyment"].HeaderText = "Enjoyment";
+                dgvReviews.Columns["RatingAtmosphere"].HeaderText = "Atmosphere";
+                dgvReviews.Columns["RatingSoundQuality"].HeaderText = "Sound Quality";
+                dgvReviews.Columns["WrittenReview"].HeaderText = "Review";
+                dgvReviews.Columns["RatingDate"].HeaderText = "Date";
+
                 dgvReviews.Columns["RatingID"].Visible = false;
                 dgvReviews.Columns["EventID"].Visible = false;
                 dgvReviews.Columns["UserID"].Visible = false;
