@@ -15,7 +15,7 @@ namespace TermProject
         private User currentUser;
         private DatabaseManager db;
         private int eventId;
-
+        private List<Event> events;
         public frmMain(User user)
         {
             InitializeComponent();
@@ -23,22 +23,32 @@ namespace TermProject
             db = new DatabaseManager();
             LoadEvents();
 
+            ddlSort.Items.Add("Artist (A-Z)");
+            ddlSort.Items.Add("Artist (Z-A)");
+            ddlSort.Items.Add("Date (Earliest)");
+            ddlSort.Items.Add("Date (Latest)");
+            ddlSort.Items.Add("Price (Lowest)");
+            ddlSort.Items.Add("Price (Highest)");
+
             lblWelcome.Text = $"Welcome, {currentUser.Name}!";
         }
 
         private void LoadEvents()
         {
-            List<Event> events = db.GetAllEvents();
-            dgvEvents.DataSource = events;
+            events = db.GetAllEvents();
+            DisplayEvents(events);
+        }
+        private void DisplayEvents(List<Event> eventsToDisplay)
+        {
+            dgvEvents.DataSource = null;
+            dgvEvents.DataSource = eventsToDisplay;
 
             // format dgvEvents
             dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
             dgvEvents.Columns["ArtistName"].HeaderText = "Artist";
             dgvEvents.Columns["EventDate"].HeaderText = "Date";
             dgvEvents.Columns["TicketPrice"].HeaderText = "Ticket Price";
             dgvEvents.Columns["TicketPrice"].DefaultCellStyle.Format = "c";
-
             dgvEvents.Columns["Description"].Visible = false;
             dgvEvents.Columns["EventID"].Visible = false;
             dgvEvents.Columns["MaxCapacity"].Visible = false;
@@ -52,7 +62,8 @@ namespace TermProject
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-           DialogResult result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+           DialogResult result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", 
+                                                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
@@ -87,6 +98,71 @@ namespace TermProject
         {
             ChartData data = new ChartData(eventId, currentUser);
             data.ChartCreation(currentUser, eventId);
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string search = txtSearch.Text.Trim().ToLower();
+
+            if (string.IsNullOrWhiteSpace(search))
+            {
+                MessageBox.Show("Please enter a search.", "Empty Search",
+                              MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // filter by artist or venue
+            List<Event> filteredEvents = events.Where(ev =>
+                ev.ArtistName.ToLower().Contains(search) ||
+                ev.Venue.ToLower().Contains(search)
+                 ).ToList();
+
+            DisplayEvents(filteredEvents);
+
+            if (filteredEvents.Count == 0)
+            {
+                MessageBox.Show($"No events found matching '{txtSearch.Text}'.");
+            }
+        }
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtSearch.Clear();  
+            DisplayEvents(events);
+        }
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlSort.SelectedIndex == -1) return;
+
+            var currentEvents = (List<Event>)dgvEvents.DataSource;
+            if (currentEvents == null) return;
+
+            List<Event> sortedEvents;
+
+            switch (ddlSort.SelectedItem.ToString())
+            {
+                case "Artist (A-Z)":
+                    sortedEvents = currentEvents.OrderBy(ev => ev.ArtistName).ToList();
+                    break;
+                case "Artist (Z-A)":
+                    sortedEvents = currentEvents.OrderByDescending(ev => ev.ArtistName).ToList();
+                    break;
+                case "Date (Earliest)":
+                    sortedEvents = currentEvents.OrderBy(ev => ev.EventDate).ToList();
+                    break;
+                case "Date (Latest)":
+                    sortedEvents = currentEvents.OrderByDescending(ev => ev.EventDate).ToList();
+                    break;
+                case "Price (Lowest)":
+                    sortedEvents = currentEvents.OrderBy(ev => ev.TicketPrice).ToList();
+                    break;
+                case "Price (Highest)":
+                    sortedEvents = currentEvents.OrderByDescending(ev => ev.TicketPrice).ToList();
+                    break;
+                default:
+                    return;
+            }
+
+            DisplayEvents(sortedEvents);
         }
     }
 }
