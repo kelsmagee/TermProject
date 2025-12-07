@@ -45,6 +45,11 @@ namespace TermProject
 
             // format dgvEvents
             dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEvents.Font = new Font("Segoe UI", 12F);
+            dgvEvents.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            dgvEvents.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgvEvents.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
             dgvEvents.Columns["ArtistName"].HeaderText = "Artist";
             dgvEvents.Columns["EventDate"].HeaderText = "Date";
             dgvEvents.Columns["TicketPrice"].HeaderText = "Ticket Price";

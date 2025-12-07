@@ -45,14 +45,16 @@
             // lblOptional
             // 
             this.lblOptional.AutoSize = true;
+            this.lblOptional.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOptional.Location = new System.Drawing.Point(28, 257);
             this.lblOptional.Name = "lblOptional";
-            this.lblOptional.Size = new System.Drawing.Size(52, 13);
+            this.lblOptional.Size = new System.Drawing.Size(61, 15);
             this.lblOptional.TabIndex = 18;
             this.lblOptional.Text = "(Optional)";
             // 
             // btnCancel
             // 
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.Location = new System.Drawing.Point(405, 6);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
@@ -63,31 +65,33 @@
             // 
             // txtEnjoymentRating
             // 
-            this.txtEnjoymentRating.Location = new System.Drawing.Point(138, 84);
+            this.txtEnjoymentRating.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEnjoymentRating.Location = new System.Drawing.Point(142, 83);
             this.txtEnjoymentRating.Name = "txtEnjoymentRating";
-            this.txtEnjoymentRating.Size = new System.Drawing.Size(52, 20);
+            this.txtEnjoymentRating.Size = new System.Drawing.Size(52, 23);
             this.txtEnjoymentRating.TabIndex = 12;
             // 
             // lblReview
             // 
             this.lblReview.AutoSize = true;
-            this.lblReview.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReview.Font = new System.Drawing.Font("Segoe UI", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReview.Location = new System.Drawing.Point(12, 9);
             this.lblReview.Name = "lblReview";
-            this.lblReview.Size = new System.Drawing.Size(107, 20);
+            this.lblReview.Size = new System.Drawing.Size(111, 23);
             this.lblReview.TabIndex = 15;
             this.lblReview.Text = "Enter Review:";
             // 
             // txtReview
             // 
-            this.txtReview.Location = new System.Drawing.Point(27, 138);
+            this.txtReview.Location = new System.Drawing.Point(17, 137);
             this.txtReview.Name = "txtReview";
-            this.txtReview.Size = new System.Drawing.Size(448, 116);
+            this.txtReview.Size = new System.Drawing.Size(458, 116);
             this.txtReview.TabIndex = 14;
             this.txtReview.Text = "";
             // 
             // btnSubmitReview
             // 
+            this.btnSubmitReview.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSubmitReview.Location = new System.Drawing.Point(331, 260);
             this.btnSubmitReview.Name = "btnSubmitReview";
             this.btnSubmitReview.Size = new System.Drawing.Size(144, 23);
@@ -98,52 +102,57 @@
             // 
             // txtSoundRating
             // 
-            this.txtSoundRating.Location = new System.Drawing.Point(138, 109);
+            this.txtSoundRating.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSoundRating.Location = new System.Drawing.Point(142, 107);
             this.txtSoundRating.Name = "txtSoundRating";
-            this.txtSoundRating.Size = new System.Drawing.Size(52, 20);
+            this.txtSoundRating.Size = new System.Drawing.Size(52, 23);
             this.txtSoundRating.TabIndex = 37;
             // 
             // lblSoundRating
             // 
             this.lblSoundRating.AutoSize = true;
-            this.lblSoundRating.Location = new System.Drawing.Point(32, 112);
+            this.lblSoundRating.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSoundRating.Location = new System.Drawing.Point(35, 112);
             this.lblSoundRating.Name = "lblSoundRating";
-            this.lblSoundRating.Size = new System.Drawing.Size(100, 13);
+            this.lblSoundRating.Size = new System.Drawing.Size(107, 15);
             this.lblSoundRating.TabIndex = 36;
             this.lblSoundRating.Text = "Rate Sound (0-10): ";
             // 
             // txtAtmosphereRating
             // 
-            this.txtAtmosphereRating.Location = new System.Drawing.Point(349, 107);
+            this.txtAtmosphereRating.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAtmosphereRating.Location = new System.Drawing.Point(342, 108);
             this.txtAtmosphereRating.Name = "txtAtmosphereRating";
-            this.txtAtmosphereRating.Size = new System.Drawing.Size(52, 20);
+            this.txtAtmosphereRating.Size = new System.Drawing.Size(52, 23);
             this.txtAtmosphereRating.TabIndex = 35;
             // 
             // lblAtmosphereRating
             // 
             this.lblAtmosphereRating.AutoSize = true;
-            this.lblAtmosphereRating.Location = new System.Drawing.Point(217, 109);
+            this.lblAtmosphereRating.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAtmosphereRating.Location = new System.Drawing.Point(205, 112);
             this.lblAtmosphereRating.Name = "lblAtmosphereRating";
-            this.lblAtmosphereRating.Size = new System.Drawing.Size(125, 13);
+            this.lblAtmosphereRating.Size = new System.Drawing.Size(138, 15);
             this.lblAtmosphereRating.TabIndex = 34;
             this.lblAtmosphereRating.Text = "Rate Atmosphere (0-10): ";
             // 
             // lblRatingEnjoyment
             // 
             this.lblRatingEnjoyment.AutoSize = true;
-            this.lblRatingEnjoyment.Location = new System.Drawing.Point(17, 86);
+            this.lblRatingEnjoyment.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRatingEnjoyment.Location = new System.Drawing.Point(12, 86);
             this.lblRatingEnjoyment.Name = "lblRatingEnjoyment";
-            this.lblRatingEnjoyment.Size = new System.Drawing.Size(114, 13);
+            this.lblRatingEnjoyment.Size = new System.Drawing.Size(127, 15);
             this.lblRatingEnjoyment.TabIndex = 33;
             this.lblRatingEnjoyment.Text = "Rate enjoyment (0-10):";
             // 
             // lblFillArtistAndVenue
             // 
             this.lblFillArtistAndVenue.AutoSize = true;
-            this.lblFillArtistAndVenue.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFillArtistAndVenue.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.lblFillArtistAndVenue.Location = new System.Drawing.Point(12, 39);
             this.lblFillArtistAndVenue.Name = "lblFillArtistAndVenue";
-            this.lblFillArtistAndVenue.Size = new System.Drawing.Size(140, 20);
+            this.lblFillArtistAndVenue.Size = new System.Drawing.Size(158, 25);
             this.lblFillArtistAndVenue.TabIndex = 38;
             this.lblFillArtistAndVenue.Text = "*Artist and Venue*";
             // 
