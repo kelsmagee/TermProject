@@ -12,8 +12,6 @@ namespace TermProject
 {
     public partial class frmRegister : Form
     {
-        //private static readonly string ConnString =
-        //   @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=TicketSystem.accdb;"; 
         public static DatabaseManager dbManager; 
 
         public frmRegister()
@@ -65,7 +63,7 @@ namespace TermProject
             if (isCreated)
             {
                 MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.Close();
+                this.Hide();
 
                 // open login page after account creation
                 frmLogin loginForm = new frmLogin();
