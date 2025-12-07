@@ -70,8 +70,6 @@ namespace TermProject
                 dateParam.Value = user.CreatedAt;
                 cmd.Parameters.Add(dateParam);
 
-                int rowsAffected = cmd.ExecuteNonQuery();
-
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
