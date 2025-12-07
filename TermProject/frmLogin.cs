@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Collections.Specialized.BitVector32;
 
+// created by Erielle
+
 namespace TermProject
 {
     public partial class frmLogin : Form
@@ -57,11 +59,6 @@ namespace TermProject
             this.Hide();
             register.ShowDialog();
             this.Show();
-        }
-
-        private void frmLogin_Load(object sender, EventArgs e)
-        {
-
         }
 
     }

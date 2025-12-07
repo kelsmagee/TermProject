@@ -128,8 +128,7 @@ namespace TermProject
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Login";
-            this.Load += new System.EventHandler(this.frmLogin_Load);
+            this.Text = "Login for Tickly";
             this.ResumeLayout(false);
             this.PerformLayout();
 
