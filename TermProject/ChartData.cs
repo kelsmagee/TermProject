@@ -23,7 +23,6 @@ namespace TermProject
 
         public void ChartCreation(User currentUser, int eventId)
         {
-            frmMain main = new frmMain(currentUser);
             frmChart chart = new frmChart(currentUser);
             frmViewReviews view = new frmViewReviews(eventId, currentUser);
             
