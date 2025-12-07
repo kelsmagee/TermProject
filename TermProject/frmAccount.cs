@@ -101,6 +101,11 @@ namespace TermProject
                 flowTickets.Controls.Add(panel);
             }
         }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
 

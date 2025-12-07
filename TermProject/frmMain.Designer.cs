@@ -174,7 +174,7 @@
             this.lblTickly.AutoSize = true;
             this.lblTickly.BackColor = System.Drawing.Color.CornflowerBlue;
             this.lblTickly.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTickly.ForeColor = System.Drawing.Color.Honeydew;
+            this.lblTickly.ForeColor = System.Drawing.SystemColors.Control;
             this.lblTickly.Location = new System.Drawing.Point(15, 9);
             this.lblTickly.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTickly.Name = "lblTickly";

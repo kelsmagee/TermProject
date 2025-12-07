@@ -82,8 +82,8 @@ namespace TermProject
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
-            frmAccount accountForm = new frmAccount(currentUser);
-            accountForm.Show();
+            //frmAccount accountForm = new frmAccount(currentUser);
+            //accountForm.Show();
         }
         private void LoadEventDetails()
         {
