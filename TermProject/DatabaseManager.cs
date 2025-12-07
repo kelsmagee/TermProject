@@ -19,60 +19,11 @@ namespace TermProject
             return new OleDbConnection(_connectionString);
         }
 
-        private void AddParam(OleDbCommand cmd, string param, object value)
+        private void AddParam(OleDbCommand cmd, string name, object value)
         {
-            cmd.Parameters.AddWithValue(param, value ?? DBNull.Value);
+            cmd.Parameters.AddWithValue(name, value ?? DBNull.Value);
         }
 
-        public bool CreateUser(User user)
-        {
-            using (OleDbConnection conn = GetConnection())
-            {
-                conn.Open();
-
-                string sql = @"INSERT INTO Users (FullName, Email, Username, Password)
-                               VALUES (@FullName, @Email, @Username, @Password)";
-
-                OleDbCommand cmd = new OleDbCommand(sql, conn);
-
-                AddParam(cmd, "@FullName", user.Name);
-                AddParam(cmd, "@Email", user.Email);
-                AddParam(cmd, "@Password", user.Password);
-
-                return cmd.ExecuteNonQuery() > 0;
-            }
-        }
-
-        public User GetUser(string username, string password)
-        {
-            using (OleDbConnection conn = GetConnection())
-            {
-                conn.Open();
-
-                string sql = @"SELECT * FROM Users 
-                               WHERE Username = @Username AND Password = @Password";
-
-                OleDbCommand cmd = new OleDbCommand(sql, conn);
-                AddParam(cmd, "@Username", username);
-                AddParam(cmd, "@Password", password);
-
-                using (OleDbDataReader reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
-                    {
-                        return new User
-                        {
-                            UserID = Convert.ToInt32(reader["UserID"]),
-                            Name = reader["FullName"].ToString(),
-                            Email = reader["Email"].ToString(),
-                            Password = reader["Password"].ToString()
-                        };
-                    }
-                }
-            }
-
-            return null;
-        }
         public User AuthenticateUser(string email, string password)
         {
             using (var conn = GetConnection())
@@ -185,14 +136,12 @@ namespace TermProject
             {
                 conn.Open();
 
-                string sql = @"UPDATE Tickets
-                               SET Quantity = @Quantity
-                               WHERE TicketID = @TicketID";
+                string sql = @"UPDATE Tickets SET Quantity = ? WHERE TicketID = ?";
 
                 OleDbCommand cmd = new OleDbCommand(sql, conn);
 
-                AddParam(cmd, "@Quantity", ticket.Quantity);
-                AddParam(cmd, "@TicketID", ticket.TicketID);
+                AddParam(cmd, "Quantity", ticket.Quantity);
+                AddParam(cmd, "TicketID", ticket.TicketID);
 
                 return cmd.ExecuteNonQuery() > 0;
             }
