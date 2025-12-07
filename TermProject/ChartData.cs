@@ -23,14 +23,13 @@ namespace TermProject
 
         public void ChartCreation(User currentUser, int eventId)
         {
-            frmMain main = new frmMain(currentUser);
             frmChart chart = new frmChart(currentUser);
             frmViewReviews view = new frmViewReviews(eventId, currentUser);
             
             List<Rating> reviews = db.GetRatingsByEvent(1);
             view.dgvReviews.DataSource = reviews;
             int articCount = view.dgvReviews.Rows.Count;
-            chart.chFirstReviews.Series["Reviews"].Points.AddXY("Artic Monkeys", articCount);
+            chart.chFirstReviews.Series["Reviews"].Points.AddXY("Arctic Monkeys", articCount);
 
             reviews = db.GetRatingsByEvent(2);
             view.dgvReviews.DataSource = reviews;

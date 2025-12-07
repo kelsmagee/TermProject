@@ -39,13 +39,15 @@
             this.lblCreateAccount = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
+            this.lblPasswordError = new System.Windows.Forms.Label();
+            this.lblEmailError = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // lblConfirmPW
             // 
             this.lblConfirmPW.AutoSize = true;
             this.lblConfirmPW.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblConfirmPW.Location = new System.Drawing.Point(-1, 179);
+            this.lblConfirmPW.Location = new System.Drawing.Point(5, 182);
             this.lblConfirmPW.Name = "lblConfirmPW";
             this.lblConfirmPW.Size = new System.Drawing.Size(107, 15);
             this.lblConfirmPW.TabIndex = 55;
@@ -53,14 +55,17 @@
             // 
             // txtConfirmPassword
             // 
-            this.txtConfirmPassword.Location = new System.Drawing.Point(104, 179);
+            this.txtConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtConfirmPassword.Location = new System.Drawing.Point(111, 179);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.Size = new System.Drawing.Size(197, 20);
+            this.txtConfirmPassword.Size = new System.Drawing.Size(197, 22);
             this.txtConfirmPassword.TabIndex = 3;
+            this.txtConfirmPassword.TextChanged += new System.EventHandler(this.txtConfirmPassword_TextChanged);
             // 
             // btnLogin
             // 
-            this.btnLogin.Location = new System.Drawing.Point(121, 12);
+            this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogin.Location = new System.Drawing.Point(136, 12);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(193, 23);
             this.btnLogin.TabIndex = 6;
@@ -70,9 +75,10 @@
             // 
             // btnCreateAcct
             // 
-            this.btnCreateAcct.Location = new System.Drawing.Point(111, 221);
+            this.btnCreateAcct.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCreateAcct.Location = new System.Drawing.Point(112, 207);
             this.btnCreateAcct.Name = "btnCreateAcct";
-            this.btnCreateAcct.Size = new System.Drawing.Size(116, 23);
+            this.btnCreateAcct.Size = new System.Drawing.Size(126, 23);
             this.btnCreateAcct.TabIndex = 4;
             this.btnCreateAcct.Text = "Create Account";
             this.btnCreateAcct.UseVisualStyleBackColor = true;
@@ -80,23 +86,26 @@
             // 
             // txtEmail
             // 
-            this.txtEmail.Location = new System.Drawing.Point(103, 112);
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEmail.Location = new System.Drawing.Point(111, 112);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(198, 20);
+            this.txtEmail.Size = new System.Drawing.Size(198, 22);
             this.txtEmail.TabIndex = 1;
+            this.txtEmail.TextChanged += new System.EventHandler(this.txtEmail_TextChanged);
             // 
             // txtFullName
             // 
-            this.txtFullName.Location = new System.Drawing.Point(103, 86);
+            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFullName.Location = new System.Drawing.Point(111, 86);
             this.txtFullName.Name = "txtFullName";
-            this.txtFullName.Size = new System.Drawing.Size(198, 20);
+            this.txtFullName.Size = new System.Drawing.Size(198, 22);
             this.txtFullName.TabIndex = 0;
             // 
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmail.Location = new System.Drawing.Point(67, 114);
+            this.lblEmail.Location = new System.Drawing.Point(73, 114);
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(39, 15);
             this.lblEmail.TabIndex = 48;
@@ -106,7 +115,7 @@
             // 
             this.lblFullName.AutoSize = true;
             this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFullName.Location = new System.Drawing.Point(42, 88);
+            this.lblFullName.Location = new System.Drawing.Point(48, 88);
             this.lblFullName.Name = "lblFullName";
             this.lblFullName.Size = new System.Drawing.Size(64, 15);
             this.lblFullName.TabIndex = 42;
@@ -115,35 +124,61 @@
             // lblCreateAccount
             // 
             this.lblCreateAccount.AutoSize = true;
-            this.lblCreateAccount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCreateAccount.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCreateAccount.Location = new System.Drawing.Point(107, 53);
             this.lblCreateAccount.Name = "lblCreateAccount";
-            this.lblCreateAccount.Size = new System.Drawing.Size(139, 20);
+            this.lblCreateAccount.Size = new System.Drawing.Size(153, 25);
             this.lblCreateAccount.TabIndex = 41;
             this.lblCreateAccount.Text = "Create Account:";
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(103, 153);
+            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPassword.Location = new System.Drawing.Point(111, 153);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(197, 20);
+            this.txtPassword.Size = new System.Drawing.Size(197, 22);
             this.txtPassword.TabIndex = 2;
+            this.txtPassword.TextChanged += new System.EventHandler(this.txtPassword_TextChanged);
             // 
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
             this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPassword.Location = new System.Drawing.Point(46, 155);
+            this.lblPassword.Location = new System.Drawing.Point(52, 156);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(60, 15);
             this.lblPassword.TabIndex = 38;
             this.lblPassword.Text = "Password:";
             // 
+            // lblPasswordError
+            // 
+            this.lblPasswordError.AutoSize = true;
+            this.lblPasswordError.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPasswordError.ForeColor = System.Drawing.Color.Red;
+            this.lblPasswordError.Location = new System.Drawing.Point(109, 233);
+            this.lblPasswordError.Name = "lblPasswordError";
+            this.lblPasswordError.Size = new System.Drawing.Size(80, 17);
+            this.lblPasswordError.TabIndex = 56;
+            this.lblPasswordError.Text = "                  ";
+            // 
+            // lblEmailError
+            // 
+            this.lblEmailError.AutoSize = true;
+            this.lblEmailError.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmailError.ForeColor = System.Drawing.Color.Red;
+            this.lblEmailError.Location = new System.Drawing.Point(109, 260);
+            this.lblEmailError.Name = "lblEmailError";
+            this.lblEmailError.Size = new System.Drawing.Size(80, 17);
+            this.lblEmailError.TabIndex = 57;
+            this.lblEmailError.Text = "                  ";
+            // 
             // frmRegister
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(339, 275);
+            this.ClientSize = new System.Drawing.Size(341, 286);
+            this.Controls.Add(this.lblEmailError);
+            this.Controls.Add(this.lblPasswordError);
             this.Controls.Add(this.lblConfirmPW);
             this.Controls.Add(this.txtConfirmPassword);
             this.Controls.Add(this.btnLogin);
@@ -177,6 +212,8 @@
         private System.Windows.Forms.Label lblCreateAccount;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label lblPassword;
+        private System.Windows.Forms.Label lblPasswordError;
+        private System.Windows.Forms.Label lblEmailError;
     }
 }
 

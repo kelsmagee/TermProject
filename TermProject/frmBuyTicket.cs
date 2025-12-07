@@ -61,5 +61,10 @@ namespace TermProject
                     MessageBox.Show("Failed to purchase ticket.");
                 }
             }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
+    }
     }

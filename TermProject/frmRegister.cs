@@ -39,12 +39,14 @@ namespace TermProject
             // validation
             if (password != confirmPassword)
             {
-                MessageBox.Show("Passwords do not match.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                lblPasswordError.Text = "Passwords do not match.";
+                lblPasswordError.Visible = true;
                 return;
             }
             if (!IsValidEmail(email))
             {
-                MessageBox.Show("Invalid email format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                lblEmailError.Text = "Invalid email format.";
+                lblEmailError.Visible = true;
                 return;
             }
          
@@ -99,6 +101,21 @@ namespace TermProject
 
         private void frmRegister_Load(object sender, EventArgs e)
         {
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+           lblEmailError.Visible = false;
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+            lblPasswordError.Visible = false;
+        }
+
+        private void txtConfirmPassword_TextChanged(object sender, EventArgs e)
+        {
+            lblPasswordError.Visible = false;
         }
     }
 }

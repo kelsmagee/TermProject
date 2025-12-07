@@ -46,14 +46,15 @@
             this.chFirstReviews.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chFirstReviews.Legends.Add(legend1);
-            this.chFirstReviews.Location = new System.Drawing.Point(12, 12);
+            this.chFirstReviews.Location = new System.Drawing.Point(9, 10);
+            this.chFirstReviews.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.chFirstReviews.Name = "chFirstReviews";
             this.chFirstReviews.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.Excel;
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Reviews";
             this.chFirstReviews.Series.Add(series1);
-            this.chFirstReviews.Size = new System.Drawing.Size(642, 527);
+            this.chFirstReviews.Size = new System.Drawing.Size(482, 428);
             this.chFirstReviews.TabIndex = 0;
             this.chFirstReviews.Text = "chart1";
             // 
@@ -63,26 +64,28 @@
             this.chSecondReviews.ChartAreas.Add(chartArea2);
             legend2.Name = "Legend1";
             this.chSecondReviews.Legends.Add(legend2);
-            this.chSecondReviews.Location = new System.Drawing.Point(697, 12);
+            this.chSecondReviews.Location = new System.Drawing.Point(523, 10);
+            this.chSecondReviews.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.chSecondReviews.Name = "chSecondReviews";
             this.chSecondReviews.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.Berry;
             series2.ChartArea = "ChartArea1";
             series2.Legend = "Legend1";
             series2.Name = "Reviews";
             this.chSecondReviews.Series.Add(series2);
-            this.chSecondReviews.Size = new System.Drawing.Size(595, 527);
+            this.chSecondReviews.Size = new System.Drawing.Size(446, 428);
             this.chSecondReviews.TabIndex = 1;
             this.chSecondReviews.Text = "chart1";
             // 
             // frmChart
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1304, 587);
+            this.ClientSize = new System.Drawing.Size(978, 477);
             this.Controls.Add(this.chSecondReviews);
             this.Controls.Add(this.chFirstReviews);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "frmChart";
-            this.Text = "frmChart";
+            this.Text = "Chart";
             this.Load += new System.EventHandler(this.frmChart_Load);
             ((System.ComponentModel.ISupportInitialize)(this.chFirstReviews)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chSecondReviews)).EndInit();

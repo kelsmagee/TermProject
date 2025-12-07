@@ -52,6 +52,11 @@ namespace TermProject
                 dgvReviews.DataSource = reviews;
 
                 dgvReviews.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                dgvReviews.Font = new Font("Segoe UI", 10F);
+                dgvReviews.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                dgvReviews.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+                dgvReviews.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
                 dgvReviews.Columns["RatingEnjoyment"].HeaderText = "Enjoyment";
                 dgvReviews.Columns["RatingAtmosphere"].HeaderText = "Atmosphere";
                 dgvReviews.Columns["RatingSoundQuality"].HeaderText = "Sound Quality";
@@ -66,6 +71,11 @@ namespace TermProject
             {
                 MessageBox.Show($"Error loading reviews: {ex.Message}", "Error");
             }
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

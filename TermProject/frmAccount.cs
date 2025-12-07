@@ -70,7 +70,7 @@ namespace TermProject
 
                 Button btnCancel = new Button();
                 btnCancel.Text = "Cancel Ticket";
-                btnCancel.Location = new System.Drawing.Point(450, 55);
+                btnCancel.Location = new System.Drawing.Point(450, 45);
                 btnCancel.Width = 120;
                 btnCancel.Click += (s, e) =>
                 {
@@ -100,6 +100,11 @@ namespace TermProject
 
                 flowTickets.Controls.Add(panel);
             }
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
