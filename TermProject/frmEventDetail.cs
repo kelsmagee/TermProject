@@ -32,26 +32,11 @@ namespace TermProject
 
         private void LoadEventInformation()
         {
-            // --- Update labels ---
+            // Update labels
             lblArtist.Text = currentEvent.ArtistName;
             lblVenue.Text = "Venue: " + currentEvent.Venue;
             lblDate.Text = "Date: " + currentEvent.EventDate.ToShortDateString();
             lblPrice.Text = "Price: $" + currentEvent.TicketPrice.ToString("F2");
-
-            //// --- Load event image if available ---
-            //try
-            //{
-            //    if (!string.IsNullOrWhiteSpace(currentEvent.ImagePath) &&
-            //        System.IO.File.Exists(currentEvent.ImagePath))
-            //    {
-            //        picEvent.Image = Image.FromFile(currentEvent.ImagePath);
-            //        picEvent.SizeMode = PictureBoxSizeMode.StretchImage;
-            //    }
-            //}
-            //catch
-            //{
-            //    // silently ignore missing images
-            //}
 
             LoadImage(currentEvent.ImagePath);
         }
@@ -66,13 +51,13 @@ namespace TermProject
                 }
                 else
                 {
-                    picEvent.Image = null; // clear image if URL is empty
+                    picEvent.Image = null;
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error loading image: {ex.Message}", "Image Load Error");
-                picEvent.Image = null; // Clear image if error
+                picEvent.Image = null;
             }
         }
         private void btnBuyTickets_Click(object sender, EventArgs e)
@@ -98,5 +83,6 @@ namespace TermProject
         {
             this.Close();
         }
+
     }
 }
